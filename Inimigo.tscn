@@ -19,7 +19,7 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_sn0t7"]
-size = Vector2(3.5, 3)
+size = Vector2(32, 27)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bhunq"]
 size = Vector2(55.5, 43.5)
@@ -35,8 +35,9 @@ sprite_frames = SubResource("SpriteFrames_bhunq")
 shape = SubResource("RectangleShape2D_sn0t7")
 
 [node name="AreaDano" type="Area2D" parent="." unique_id=764102320]
+position = Vector2(7, -3)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="AreaDano" unique_id=1448871400]
-position = Vector2(-0.25, -2.25)
+position = Vector2(-7, 3)
 shape = SubResource("RectangleShape2D_bhunq")
 debug_color = Color(0.9911035, 0, 0.27581844, 0.41960785)

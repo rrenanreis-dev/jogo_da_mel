@@ -4,6 +4,8 @@
 [ext_resource type="Texture2D" uid="uid://bqgnx11gm2usd" path="res://sprites/cachorro_spritesheet_32x32.png" id="2_i3pqv"]
 [ext_resource type="Texture2D" uid="uid://bva7ayk8pu2wg" path="res://sprites/cachorro_cavando_assustado_32x48.png" id="3_i3pqv"]
 [ext_resource type="Texture2D" uid="uid://doyrm1vedgoyn" path="res://pixelated-dog-bone-icon-png.webp" id="4_hqtel"]
+[ext_resource type="Texture2D" uid="uid://c2fhw31llwj05" path="res://sprites/pngtree-red-pixel-heart-decorative-element-love-shape-png-image_16987680.webp" id="4_sweqy"]
+[ext_resource type="Texture2D" uid="uid://bsp3dq7oeyxvm" path="res://sprites/pngtree-compass-rose-icon-for-navigation-and-travel-png-image_21438331.png" id="6_2hs0m"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_1dwlj"]
 atlas = ExtResource("2_i3pqv")
@@ -187,7 +189,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_1dwlj")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"mordida_baixo",
 "speed": 5.0
 }, {
@@ -195,7 +197,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_x5u02")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"mordida_cima",
 "speed": 5.0
 }, {
@@ -203,7 +205,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_8hav8")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"mordida_lado",
 "speed": 5.0
 }, {
@@ -228,7 +230,7 @@ script = ExtResource("1_onrkg")
 position = Vector2(-3.5000296, -18.500002)
 scale = Vector2(3.2187493, 3.156251)
 sprite_frames = SubResource("SpriteFrames_riqys")
-animation = &"mordida_cima"
+animation = &"mordida_baixo"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1457862288]
 position = Vector2(0, 1)
@@ -243,6 +245,11 @@ offset_right = 1153.0
 offset_bottom = 648.0
 text = "000"
 
+[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer/LabelVida" unique_id=1784878173]
+position = Vector2(13, 12)
+scale = Vector2(0.036718745, 0.035156246)
+texture = ExtResource("4_sweqy")
+
 [node name="LabelOssos" type="Label" parent="CanvasLayer" unique_id=977867525 groups=["hud_ossos"]]
 offset_left = 997.0
 offset_right = 1104.0
@@ -253,3 +260,8 @@ text = "0000"
 position = Vector2(-19, 14.999999)
 scale = Vector2(0.055102028, 0.046938766)
 texture = ExtResource("4_hqtel")
+
+[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer" unique_id=1642953336]
+position = Vector2(1025.75, 549.75)
+scale = Vector2(0.097399995, 0.07659999)
+texture = ExtResource("6_2hs0m")
