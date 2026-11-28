@@ -1,260 +1,305 @@
 extends CharacterBody2D
 
-@export var velocidade: float = 110.0
-@export var dano: int = 1
+enum Estado { ANDAR, PREPARAR, ATACAR, RECUPERAR, RECUAR }
 
-# =================================
-# VIDA DO INIMIGO
-# =================================
-@export var vida_maxima: int = 3
-var vida_atual: int = 3
-var morto: bool = false
+@export var velocidade := 110.0
+@export var dano := 1
+@export var vida_maxima := 3
+@export var alcance_perseguicao := 0.0
+@export var deslocamento_patrulha := Vector2.ZERO
+@export var raio_deteccao := 170.0
+@export var alcance_bote := 66.0
+@export var velocidade_bote := 195.0
+@export var tempo_aviso := 0.26
+@export var intervalo_ataque := 0.65
+@export var altura_salto := 0.0
+@export var tempo_bote := 0.23
+@export var perseguicao_continua := false
+@export_range(0.0, 0.4) var antecipacao := 0.0
 
-# =================================
-# REFERÊNCIAS
-# =================================
-@onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
-var player: Node2D = null
+var vida_atual: int
+var morto := false
+var esta_acordando := false
+var estado := Estado.ANDAR
+var origem: Vector2
+var destino_bote: Vector2
+var mira := Vector2.ZERO
+var impulso := Vector2.ZERO
+var patrulha_ida := true
+var player: CharacterBody2D
+var tempo := 0.0
+var visao_restante := 0.0
+var ultima_posicao: Vector2
+var passo_preferido := 1.0
+var posicao_sprite: Vector2
+var ponto_desvio := Vector2.ZERO
+var intervalo_rota := 0.0
+var chave_buraco := ""
 
-# =================================
-# ESTADOS
-# =================================
-var esta_acordando: bool = false
-var esta_recuando: bool = false
-var direcao_recuo: Vector2 = Vector2.ZERO
+@onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
+@onready var area_dano: Area2D = $AreaDano
 
 func _ready() -> void:
 	vida_atual = vida_maxima
+	origem = global_position
+	posicao_sprite = sprite.position
 	add_to_group("inimigos")
+	sprite.play(&"andar")
 
-	player = get_tree().get_first_node_in_group("player")
-
-	if has_node("AreaDano"):
-		if not $AreaDano.body_entered.is_connected(_on_area_dano_body_entered):
-			$AreaDano.body_entered.connect(_on_area_dano_body_entered)
-
-# =================================
-# MOVIMENTAÇÃO DO INIMIGO
-# =================================
 func _physics_process(delta: float) -> void:
-	if morto or esta_acordando:
+	if morto or esta_acordando or Viagem.em_transicao:
+		return
+	if not is_instance_valid(player):
+		player = get_tree().get_first_node_in_group("player") as CharacterBody2D
+	if player and player.vida_atual <= 0:
 		return
 
-	if esta_recuando:
-		if direcao_recuo != Vector2.ZERO:
-			global_position += direcao_recuo * (velocidade * 1.5) * delta
-		return
+	tempo -= delta
+	match estado:
+		Estado.PREPARAR:
+			queue_redraw()
+			if tempo <= 0.0:
+				iniciar_bote()
+		Estado.ATACAR:
+			executar_bote(delta)
+		Estado.RECUAR:
+			velocity = impulso
+			move_and_slide()
+			impulso = impulso.move_toward(Vector2.ZERO, 1150.0 * delta)
+			if tempo <= 0.0:
+				recuperar(0.14)
+		Estado.RECUPERAR:
+			if tempo <= 0.0:
+				estado = Estado.ANDAR
+				sprite.play(&"andar")
+		Estado.ANDAR:
+			andar(delta)
 
-	if player == null or not is_instance_valid(player):
-		return
+func andar(delta: float) -> void:
+	var detectou := percebe_player()
+	intervalo_rota = maxf(0.0, intervalo_rota - delta)
+	visao_restante = maxf(0.0, visao_restante - delta)
+	if detectou:
+		ultima_posicao = player.global_position
+		visao_restante = 1.3
+		if global_position.distance_to(ultima_posicao) <= alcance_bote and caminho_direto(ultima_posicao) and tem_espaco_para_atacar():
+			preparar_bote()
+			return
 
-	var distancia := global_position.distance_to(player.global_position)
-
-	if distancia > 22.0:
-		var direcao := global_position.direction_to(player.global_position)
-		velocity = direcao * velocidade
-		move_and_slide()
-	else:
+	var seguindo := detectou or visao_restante > 0.0
+	var destino := origem + deslocamento_patrulha if patrulha_ida else origem
+	if seguindo:
+		destino = ultima_posicao
+	if global_position.distance_to(destino) <= 7.0:
+		if not seguindo:
+			patrulha_ida = not patrulha_ida
 		velocity = Vector2.ZERO
-		verificar_dano_continuo()
+		sprite.pause()
+		return
+	if not caminho_direto(destino):
+		var ilha := get_tree().current_scene
+		if ilha.has_method("proximo_passo"):
+			if intervalo_rota <= 0.0 or global_position.distance_to(ponto_desvio) < 18.0:
+				ponto_desvio = ilha.proximo_passo(global_position, destino)
+				intervalo_rota = 0.24
+			destino = ponto_desvio
+	var direcao_alvo := global_position.direction_to(destino)
+	if seguindo:
+		direcao_alvo = (direcao_alvo + afastar_de_outros() * 0.65).normalized()
+	var direcao := desviar(direcao_alvo)
+	virar(direcao)
+	velocity = direcao * velocidade * (1.0 if seguindo else 0.65)
+	var colidiu := move_and_slide()
+	if not seguindo and colidiu and deslocamento_patrulha != Vector2.ZERO:
+		patrulha_ida = not patrulha_ida
+	if direcao.is_zero_approx():
+		sprite.pause()
+	else:
+		sprite.play(&"andar")
 
-# =================================
-# SURGIR DO BURACO
-# =================================
+func afastar_de_outros() -> Vector2:
+	var ajuste := Vector2.ZERO
+	for outro in get_tree().get_nodes_in_group("inimigos"):
+		if outro == self or outro.morto:
+			continue
+		var diferenca: Vector2 = global_position - outro.global_position
+		var distancia := diferenca.length()
+		if distancia > 0.0 and distancia < 64.0:
+			ajuste += diferenca.normalized() * (1.0 - distancia / 64.0)
+	return ajuste.limit_length()
+
+func tem_espaco_para_atacar() -> bool:
+	for outro in get_tree().get_nodes_in_group("inimigos"):
+		if outro == self or not outro is CharacterBody2D or not outro.has_method("preparar_bote"):
+			continue
+		if outro.estado in [Estado.PREPARAR, Estado.ATACAR] and global_position.distance_squared_to(outro.global_position) < 155.0 * 155.0:
+			return false
+	return true
+
+func desviar(direcao: Vector2) -> Vector2:
+	if not test_move(global_transform, direcao * 12.0):
+		return direcao
+	for lado in [passo_preferido, -passo_preferido]:
+		var alternativa := direcao.rotated(lado * 1.3)
+		if not test_move(global_transform, alternativa * 12.0):
+			passo_preferido = lado
+			return alternativa
+	return Vector2.ZERO
+
+func percebe_player() -> bool:
+	if not player:
+		return false
+	if perseguicao_continua:
+		return true
+	if alcance_perseguicao > 0.0 and origem.distance_to(player.global_position) > alcance_perseguicao:
+		visao_restante = 0.0
+		return false
+	return global_position.distance_to(player.global_position) <= raio_deteccao and caminho_direto(player.global_position)
+
+func caminho_direto(alvo: Vector2) -> bool:
+	var consulta := PhysicsRayQueryParameters2D.create(global_position, alvo, 2)
+	return get_world_2d().direct_space_state.intersect_ray(consulta).is_empty()
+
+func virar(direcao: Vector2) -> void:
+	if absf(direcao.x) > 0.1:
+		sprite.flip_h = direcao.x < 0.0
+
+func preparar_bote() -> void:
+	var alvo := player.global_position
+	var previsao := maxf(0.18, antecipacao) if altura_salto > 0.0 else antecipacao
+	alvo += (player.velocity * previsao).limit_length(42.0)
+	var deslocamento := (alvo - global_position).limit_length(velocidade_bote * tempo_bote)
+	destino_bote = global_position + deslocamento
+	mira = deslocamento.normalized()
+	if mira.is_zero_approx():
+		mira = Vector2.DOWN
+	virar(mira)
+	estado = Estado.PREPARAR
+	tempo = tempo_aviso
+	velocity = Vector2.ZERO
+	sprite.animation = &"ataque"
+	sprite.set_frame_and_progress(0, 0)
+	sprite.pause()
+	sprite.modulate = Color("#ffc190")
+	if altura_salto > 0.0:
+		sprite.position.y = posicao_sprite.y + 5.0
+	queue_redraw()
+
+func iniciar_bote() -> void:
+	estado = Estado.ATACAR
+	tempo = tempo_bote
+	sprite.modulate = Color.WHITE
+	sprite.play(&"ataque")
+	if altura_salto <= 0.0:
+		sprite.set_frame_and_progress(1, 0)
+	else:
+		sprite.pause()
+	queue_redraw()
+
+func executar_bote(delta: float) -> void:
+	if altura_salto > 0.0:
+		var fase := 1.0 - clampf(tempo / tempo_bote, 0.0, 1.0)
+		sprite.position.y = posicao_sprite.y - sin(fase * PI) * altura_salto
+		if fase > 0.72 and sprite.frame == 0:
+			sprite.set_frame_and_progress(1, 0)
+		queue_redraw()
+		velocity = (destino_bote - global_position).limit_length(velocidade_bote * delta) / delta
+		move_and_slide()
+		if tempo <= 0.0:
+			sprite.set_frame_and_progress(1, 0)
+			if player and global_position.distance_to(player.global_position) <= 56.0 and caminho_direto(player.global_position):
+				acertar(player)
+			else:
+				recuperar(intervalo_ataque)
+		return
+
+	velocity = mira * velocidade_bote
+	var bateu := move_and_slide()
+	for indice in range(get_slide_collision_count()):
+		var corpo := get_slide_collision(indice).get_collider() as Node2D
+		if corpo and corpo.is_in_group("player"):
+			acertar(corpo)
+			return
+	for corpo in area_dano.get_overlapping_bodies():
+		if corpo.is_in_group("player") and caminho_direto(corpo.global_position):
+			acertar(corpo)
+			return
+	if bateu or tempo <= 0.0:
+		recuperar(intervalo_ataque)
+
+func _draw() -> void:
+	if estado == Estado.PREPARAR:
+		var progresso := 1.0 - clampf(tempo / maxf(tempo_aviso, 0.01), 0.0, 1.0)
+		var aviso := Color("#eeb371")
+		aviso.a = 0.28 + 0.58 * progresso
+		if altura_salto > 0.0:
+			draw_arc(to_local(destino_bote), 22.0 + 10.0 * (1.0 - progresso), 0.0, TAU, 18, aviso, 2.0)
+		else:
+			var lado := mira.orthogonal() * 10.0
+			var ponta := mira * 43.0
+			draw_polyline(PackedVector2Array([ponta - lado - mira * 12.0, ponta, ponta + lado - mira * 12.0]), aviso, 3.0)
+	if altura_salto > 0.0 and estado == Estado.ATACAR:
+		draw_set_transform(Vector2(0, 3), 0.0, Vector2(1.0, 0.35))
+		draw_circle(Vector2.ZERO, 16.0, Color(0.09, 0.13, 0.21, 0.42))
+
+func acertar(corpo: Node2D) -> void:
+	var direcao := global_position.direction_to(corpo.global_position)
+	corpo.levar_dano(dano, mira if direcao.is_zero_approx() else direcao)
+	recuperar(intervalo_ataque)
+
+func recuperar(duracao: float) -> void:
+	estado = Estado.RECUPERAR
+	tempo = duracao
+	velocity = Vector2.ZERO
+	sprite.position = posicao_sprite
+	sprite.modulate = Color.WHITE
+	sprite.pause()
+	queue_redraw()
+
 func surgir_do_buraco() -> void:
-	if morto:
-		return
-
 	esta_acordando = true
-	var posicao_original := global_position
-	global_position = posicao_original - Vector2(0, 40)
-	scale = Vector2(0.3, 0.3)
-	modulate.a = 0.0
-
+	sprite.position.y += 19.0
+	sprite.modulate.a = 0.0
 	var tween := create_tween().set_parallel(true)
-	tween.tween_property(self, "global_position", posicao_original, 0.35).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
-	tween.tween_property(self, "scale", Vector2(1.0, 1.0), 0.3)
-	tween.tween_property(self, "modulate:a", 1.0, 0.2)
-
+	tween.tween_property(sprite, "position", posicao_sprite, 0.26).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	tween.tween_property(sprite, "modulate:a", 1.0, 0.18)
 	await tween.finished
-	if morto or not is_instance_valid(self):
-		return
-
 	esta_acordando = false
 
-# =================================
-# RECEBER DANO DA MEL
-# =================================
+func pode_receber_golpe() -> bool:
+	return not morto and not esta_acordando and estado != Estado.RECUAR
+
 func levar_dano(quantidade: int) -> void:
-	if morto or esta_acordando or esta_recuando:
+	if morto or esta_acordando or estado == Estado.RECUAR:
 		return
-
-	vida_atual -= quantidade
-
-	print("==============================")
-	print("INIMIGO LEVOU DANO!")
-	print("Dano recebido: ", quantidade)
-	print("Vida restante: ", vida_atual)
-	print("==============================")
-
-	if vida_atual <= 0:
+	vida_atual = maxi(0, vida_atual - quantidade)
+	sprite.position = posicao_sprite
+	sprite.modulate = Color.WHITE
+	if vida_atual == 0:
 		morrer()
-	else:
-		piscar_inimigo()
-		pular_para_tras()
-
-# =================================
-# PISCAR QUANDO RECEBER DANO
-# =================================
-func piscar_inimigo() -> void:
-	if morto or not is_instance_valid(self):
 		return
 
-	var tween := create_tween()
-	tween.tween_property(self, "modulate", Color.RED, 0.1)
-	tween.tween_property(self, "modulate", Color.WHITE, 0.1)
+	var direcao := player.global_position.direction_to(global_position) if is_instance_valid(player) else Vector2.UP
+	impulso = (direcao if not direcao.is_zero_approx() else Vector2.UP) * 240.0
+	estado = Estado.RECUAR
+	tempo = 0.22
+	sprite.play(&"dano")
+	queue_redraw()
 
-# =================================
-# PULINHO PARA TRÁS AO LEVAR MORDIDA
-# =================================
-func pular_para_tras() -> void:
-	if morto or esta_recuando or not is_instance_valid(self):
-		return
+func guardar_estado_do_buraco() -> void:
+	if not chave_buraco.is_empty():
+		Viagem.inimigos_despertos[chave_buraco] = [global_position, vida_atual]
 
-	esta_recuando = true
-	direcao_recuo = Vector2.ZERO
-	velocity = Vector2.ZERO
-
-	var direcao := Vector2.UP
-	if player != null and is_instance_valid(player):
-		direcao = (global_position - player.global_position).normalized()
-		if direcao == Vector2.ZERO:
-			direcao = Vector2.UP
-
-	var posicao_final := global_position + direcao * 28.0
-	var posicao_sprite := animated_sprite.position
-
-	var tween := create_tween()
-	tween.set_parallel(true)
-
-	tween.tween_property(self, "global_position", posicao_final, 0.20).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
-	tween.tween_property(animated_sprite, "position:y", posicao_sprite.y - 14.0, 0.10).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
-	tween.chain().tween_property(animated_sprite, "position:y", posicao_sprite.y, 0.12).set_trans(Tween.TRANS_BOUNCE).set_ease(Tween.EASE_OUT)
-
-	await tween.finished
-	if not is_instance_valid(self):
-		return
-
-	animated_sprite.position = posicao_sprite
-	if not morto:
-		esta_recuando = false
-
-# =================================
-# MORTE ANIMADA DO INIMIGO
-# =================================
 func morrer() -> void:
-	if morto:
-		return
-
 	morto = true
-	esta_recuando = false
-	direcao_recuo = Vector2.ZERO
+	guardar_estado_do_buraco()
+	estado = Estado.RECUPERAR
+	queue_redraw()
 	velocity = Vector2.ZERO
-
-	print("INIMIGO DERROTADO!")
-
-	set_physics_process(false)
-
-	var colisao := get_node_or_null("CollisionShape2D")
-	if colisao:
-		colisao.set_deferred("disabled", true)
-
-	var area := get_node_or_null("AreaDano")
-	if area:
-		area.set_deferred("monitoring", false)
-		area.set_deferred("monitorable", false)
-
-	var posicao_original := animated_sprite.position
+	$CollisionShape2D.set_deferred("disabled", true)
+	area_dano.set_deferred("monitoring", false)
+	sprite.play(&"derrota")
+	await sprite.animation_finished
 	var tween := create_tween()
-
-	# 1 - Piscar amarelo
-	tween.tween_property(animated_sprite, "modulate", Color(1.5, 1.5, 0.3, 1), 0.08)
-
-	# 2 - Sacudir o corpo
-	tween.tween_property(animated_sprite, "position:x", posicao_original.x + 5, 0.05)
-	tween.tween_property(animated_sprite, "position:x", posicao_original.x - 5, 0.05)
-	tween.tween_property(animated_sprite, "position:x", posicao_original.x, 0.05)
-
-	# 3 - Preparar o salto
-	tween.tween_property(animated_sprite, "scale", Vector2(1.3, 0.7), 0.10)
-
-	# 4 - Saltar e girar
-	tween.set_parallel(true)
-	tween.tween_property(animated_sprite, "position:y", posicao_original.y - 30, 0.30).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
-	tween.tween_property(animated_sprite, "rotation_degrees", 360.0, 0.30)
-	tween.tween_property(animated_sprite, "scale", Vector2(0.9, 0.9), 0.30)
-
-	# 5 - Encolher e desaparecer
-	tween.chain()
-	tween.tween_property(animated_sprite, "scale", Vector2(0.0, 0.0), 0.25).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN)
-	tween.parallel().tween_property(animated_sprite, "modulate:a", 0.0, 0.25)
-
-	# 6 - Remover o inimigo
-	tween.chain().tween_callback(queue_free)
-
-# =================================
-# CAUSAR DANO NA MEL
-# =================================
-func _on_area_dano_body_entered(body: Node) -> void:
-	if morto or esta_acordando or esta_recuando:
-		return
-
-	if body.is_in_group("player"):
-		aplicar_dano_e_recuo(body)
-
-func verificar_dano_continuo() -> void:
-	if morto or esta_acordando or esta_recuando:
-		return
-
-	if not has_node("AreaDano"):
-		return
-
-	for body in $AreaDano.get_overlapping_bodies():
-		if body.is_in_group("player"):
-			aplicar_dano_e_recuo(body)
-			break
-
-func aplicar_dano_e_recuo(body: Node2D) -> void:
-	if esta_recuando or morto:
-		return
-
-	var direcao_empurrao: Vector2 = (body.global_position - global_position).normalized()
-	if direcao_empurrao == Vector2.ZERO:
-		direcao_empurrao = Vector2(0, -1)
-
-	if body.has_method("levar_dano"):
-		body.levar_dano(dano, direcao_empurrao)
-
-	iniciar_recuo(direcao_empurrao)
-
-# =================================
-# RECUAR QUANDO ATACAR A MEL
-# =================================
-func iniciar_recuo(direcao_player: Vector2) -> void:
-	if esta_recuando or morto:
-		return
-
-	esta_recuando = true
-	direcao_recuo = -direcao_player
-
-	var arvore := get_tree()
-	if arvore:
-		var timer := arvore.create_timer(0.15)
-		if timer:
-			await timer.timeout
-
-	if morto or not is_instance_valid(self):
-		return
-
-	esta_recuando = false
-	direcao_recuo = Vector2.ZERO
+	tween.tween_property(sprite, "modulate:a", 0.0, 0.24)
+	tween.tween_callback(queue_free)

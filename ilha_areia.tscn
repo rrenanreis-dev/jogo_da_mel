@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://c7qgqr5gfekx4" path="res://buraco_vazio.tscn" id="5_x5u02"]
 [ext_resource type="PackedScene" uid="uid://bhj41j8b3r81u" path="res://Inimigo.tscn" id="6_u38j2"]
 [ext_resource type="PackedScene" uid="uid://4j6sig7ibmah" path="res://buraco_inimigo.tscn" id="6_ugjxg"]
+[ext_resource type="PackedScene" uid="uid://y16qdfehv11d" path="res://macaco.tscn" id="9_3yux6"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_3yux6"]
 texture = ExtResource("1_x5u02")
@@ -292,5 +293,8 @@ texture = ExtResource("5_u38j2")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="barquinho" unique_id=98672155]
 position = Vector2(1.5, -1)
 shape = SubResource("RectangleShape2D_bhunq")
+
+[node name="macaco" parent="." unique_id=1977151926 instance=ExtResource("9_3yux6")]
+position = Vector2(-273, -25)
 
 [connection signal="body_entered" from="barquinho" to="barquinho" method="_on_body_entered"]

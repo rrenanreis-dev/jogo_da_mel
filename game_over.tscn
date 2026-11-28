@@ -1,0 +1,93 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/game_over.gd" id="tela"]
+[ext_resource type="Texture2D" path="res://sprites/derrota_pirata.png" id="ilha"]
+
+[sub_resource type="StyleBoxFlat" id="painel"]
+content_margin_left = 32.0
+content_margin_top = 25.0
+content_margin_right = 32.0
+content_margin_bottom = 25.0
+bg_color = Color(0.095, 0.085, 0.12, 0.96)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.77, 0.58, 0.37, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_left = 12
+corner_radius_bottom_right = 12
+
+[sub_resource type="StyleBoxFlat" id="botao"]
+bg_color = Color(0.35, 0.20, 0.16, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_left = 5
+corner_radius_bottom_right = 5
+
+[sub_resource type="StyleBoxFlat" id="realce"]
+bg_color = Color(0.53, 0.31, 0.20, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_left = 5
+corner_radius_bottom_right = 5
+
+[node name="GameOver" type="Control"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("tela")
+
+[node name="Paisagem" type="TextureRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+texture = ExtResource("ilha")
+expand_mode = 1
+stretch_mode = 6
+texture_filter = 1
+mouse_filter = 2
+
+[node name="Centro" type="CenterContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Painel" type="PanelContainer" parent="Centro"]
+custom_minimum_size = Vector2(404, 0)
+theme_override_styles/panel = SubResource("painel")
+
+[node name="Opcoes" type="VBoxContainer" parent="Centro/Painel"]
+theme_override_constants/separation = 12
+
+[node name="Titulo" type="Label" parent="Centro/Painel/Opcoes"]
+theme_override_colors/font_color = Color(1, 0.78, 0.63, 1)
+theme_override_font_sizes/font_size = 42
+text = "Fim da expedição"
+horizontal_alignment = 1
+
+[node name="Ossos" type="Label" parent="Centro/Painel/Opcoes"]
+theme_override_colors/font_color = Color(0.83, 0.72, 0.61, 1)
+horizontal_alignment = 1
+
+[node name="Recomecar" type="Button" parent="Centro/Painel/Opcoes"]
+custom_minimum_size = Vector2(0, 48)
+theme_override_colors/font_color = Color(1, 0.875, 0.68, 1)
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("botao")
+theme_override_styles/hover = SubResource("realce")
+theme_override_styles/pressed = SubResource("realce")
+text = "Recomeçar na praia"
+
+[node name="Menu" type="Button" parent="Centro/Painel/Opcoes"]
+custom_minimum_size = Vector2(0, 44)
+theme_override_colors/font_color = Color(1, 0.875, 0.68, 1)
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("botao")
+theme_override_styles/hover = SubResource("realce")
+theme_override_styles/pressed = SubResource("realce")
+text = "Voltar ao menu"
+
+[connection signal="pressed" from="Centro/Painel/Opcoes/Recomecar" to="." method="recomecar"]
+[connection signal="pressed" from="Centro/Painel/Opcoes/Menu" to="." method="voltar"]

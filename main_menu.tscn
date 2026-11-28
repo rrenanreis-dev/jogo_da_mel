@@ -1,46 +1,104 @@
 [gd_scene format=3 uid="uid://dfsny2f1ioy6n"]
 
-[ext_resource type="Script" uid="uid://ir5jp1gbttap" path="res://scripts/main_menu.gd" id="1_7vrkn"]
-[ext_resource type="Texture2D" uid="uid://3x1it2xba17x" path="res://Mel_em_busca_de_tesouros (1).jpg" id="2_7vrkn"]
+[ext_resource type="Script" path="res://scripts/main_menu.gd" id="menu"]
+[ext_resource type="Texture2D" path="res://sprites/Mel_em_busca_de_tesouros (1).jpg" id="arte"]
 
-[node name="Main Menu" type="Node2D" unique_id=393371320]
-script = ExtResource("1_7vrkn")
+[sub_resource type="StyleBoxFlat" id="btn"]
+bg_color = Color(0.24, 0.085, 0.13, 1)
+border_width_bottom = 2
+border_color = Color(0.67, 0.29, 0.32, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_left = 5
+corner_radius_bottom_right = 5
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=889209484]
-texture_filter = 1
-position = Vector2(577.75, 322)
-scale = Vector2(0.9138205, 0.7764423)
-texture = ExtResource("2_7vrkn")
+[sub_resource type="StyleBoxFlat" id="hover"]
+bg_color = Color(0.43, 0.17, 0.22, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_left = 5
+corner_radius_bottom_right = 5
 
-[node name="Buttin_manager" type="Control" parent="." unique_id=1416348996]
+[sub_resource type="StyleBoxFlat" id="focus"]
+draw_center = false
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.72, 0.52, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_left = 5
+corner_radius_bottom_right = 5
+
+[sub_resource type="Theme" id="tema"]
+default_font_size = 22
+Button/colors/font_color = Color(1, 0.88, 0.72, 1)
+Button/colors/font_hover_color = Color(1, 0.94, 0.81, 1)
+Button/styles/normal = SubResource("btn")
+Button/styles/hover = SubResource("hover")
+Button/styles/pressed = SubResource("hover")
+Button/styles/focus = SubResource("focus")
+
+[node name="MenuPrincipal" type="Control"]
 layout_mode = 3
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("menu")
 
-[node name="start" type="Button" parent="Buttin_manager" unique_id=1833410482]
-layout_mode = 0
-offset_left = 839.0
-offset_top = 381.0
-offset_right = 999.0
-offset_bottom = 414.0
-text = "Start"
+[node name="Arte" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+texture = ExtResource("arte")
+expand_mode = 1
+theme = SubResource("tema")
 
-[node name="Options" type="Button" parent="Buttin_manager" unique_id=1659060561]
-layout_mode = 0
-offset_left = 840.0
-offset_top = 433.0
-offset_right = 999.0
-offset_bottom = 464.0
-text = "Opitons"
+[node name="Botoes" type="VBoxContainer" parent="Arte"]
+layout_mode = 1
+anchor_left = 0.673
+anchor_top = 0.57
+anchor_right = 0.91
+anchor_bottom = 0.875
+alignment = 1
+theme_override_constants/separation = 9
 
-[node name="quit" type="Button" parent="Buttin_manager" unique_id=928072757]
-layout_mode = 0
-offset_left = 840.0
-offset_top = 484.0
-offset_right = 999.0
-offset_bottom = 515.0
-text = "quit"
+[node name="Jogar" type="Button" parent="Arte/Botoes"]
+custom_minimum_size = Vector2(0, 43)
+text = "Jogar"
 
-[connection signal="pressed" from="Buttin_manager/start" to="." method="_on_start_pressed"]
-[connection signal="pressed" from="Buttin_manager/quit" to="." method="_on_quit_pressed"]
+[node name="Controles" type="Button" parent="Arte/Botoes"]
+custom_minimum_size = Vector2(0, 43)
+text = "Controles"
+
+[node name="Sair" type="Button" parent="Arte/Botoes"]
+custom_minimum_size = Vector2(0, 43)
+text = "Sair"
+
+[node name="Instrucoes" type="VBoxContainer" parent="Arte"]
+visible = false
+layout_mode = 1
+anchor_left = 0.662
+anchor_top = 0.57
+anchor_right = 0.93
+anchor_bottom = 0.875
+alignment = 1
+theme_override_constants/separation = 7
+
+[node name="Teclas" type="Label" parent="Arte/Instrucoes"]
+text = "Setas  ·  Andar ou navegar\nZ  ·  Correr    X  ·  Morder\nEspaço  ·  Cavar    Q  ·  Bússola"
+theme_override_colors/font_color = Color(1, 0.88, 0.72, 1)
+theme_override_font_sizes/font_size = 19
+horizontal_alignment = 1
+
+[node name="Voltar" type="Button" parent="Arte/Instrucoes"]
+custom_minimum_size = Vector2(0, 40)
+text = "Voltar"
+
+[connection signal="pressed" from="Arte/Botoes/Jogar" to="." method="jogar"]
+[connection signal="pressed" from="Arte/Botoes/Controles" to="." method="mostrar_controles" binds= [true]]
+[connection signal="pressed" from="Arte/Botoes/Sair" to="." method="sair"]
+[connection signal="pressed" from="Arte/Instrucoes/Voltar" to="." method="mostrar_controles" binds= [false]]

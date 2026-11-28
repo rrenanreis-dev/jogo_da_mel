@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://byxc4b2jbgqoh"]
 
-[ext_resource type="Texture2D" uid="uid://doyrm1vedgoyn" path="res://pixelated-dog-bone-icon-png.webp" id="1_6s74f"]
+[ext_resource type="Texture2D" path="res://sprites/pixelated-dog-bone-icon-png.webp" id="1_6s74f"]
 [ext_resource type="Script" uid="uid://dmou3vdjk8eww" path="res://osso.gd" id="1_8n1s6"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_bhunq"]

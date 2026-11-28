@@ -6,13 +6,21 @@ extends CharacterBody2D
 # Referência automática para o nó AnimatedSprite2D filho
 @onready var animated_sprite = $AnimatedSprite2D
 
-func _physics_process(delta):
+func _ready() -> void:
+	if Viagem.retorno_barco != Vector2.ZERO:
+		position = Viagem.retorno_barco
+
+func _physics_process(_delta: float) -> void:
+	if Viagem.em_transicao:
+		animated_sprite.pause()
+		return
 	# Captura as entradas do teclado (WASD ou setas direcionais)
 	var direction = Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")
 	
 	# Aplica a velocidade e executa a movimentação com colisão integrada
 	velocity = direction * speed
 	move_and_slide()
+	position = position.clamp(Vector2(30, 28), Vector2(1060, 550))
 	
 	# Sistema de controlo das animações com base na direção
 	if direction != Vector2.ZERO:

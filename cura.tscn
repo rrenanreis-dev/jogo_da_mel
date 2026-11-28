@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/cura.gd" id="cura"]
+[ext_resource type="Texture2D" path="res://sprites/hud_mel.png" id="atlas"]
+
+[sub_resource type="AtlasTexture" id="coracao"]
+atlas = ExtResource("atlas")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="CircleShape2D" id="alcance"]
+radius = 15.0
+
+[node name="Cura" type="Area2D"]
+script = ExtResource("cura")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(0, -11)
+scale = Vector2(2.2, 2.2)
+texture = SubResource("coracao")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("alcance")

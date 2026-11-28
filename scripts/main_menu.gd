@@ -1,19 +1,26 @@
-extends Node2D
+extends Control
 
+@onready var botoes: VBoxContainer = $Arte/Botoes
+@onready var instrucoes: VBoxContainer = $Arte/Instrucoes
 
-# Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass # Replace with function body.
+	$Arte/Botoes/Jogar.grab_focus()
 
+func _unhandled_input(evento: InputEvent) -> void:
+	if instrucoes.visible and evento.is_action_pressed("ui_cancel"):
+		mostrar_controles(false)
+		get_viewport().set_input_as_handled()
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
+func jogar() -> void:
+	Viagem.novo_jogo()
 
-
-func _on_start_pressed() -> void:
-	get_tree().change_scene_to_file("res://ilhas.tscn")
-
-
-func _on_quit_pressed() -> void:
+func sair() -> void:
 	get_tree().quit()
+
+func mostrar_controles(mostrar: bool) -> void:
+	botoes.visible = not mostrar
+	instrucoes.visible = mostrar
+	if mostrar:
+		$Arte/Instrucoes/Voltar.grab_focus()
+	else:
+		$Arte/Botoes/Controles.grab_focus()

@@ -1,10 +1,11 @@
 [gd_scene format=3 uid="uid://g4omkqwa07t3"]
 
-[ext_resource type="Texture2D" uid="uid://bcq5r6ab0gfm8" path="res://img-1782738631148-0.jpg" id="1_cjqb2"]
+[ext_resource type="Texture2D" path="res://sprites/img-1782738631148-0.jpg" id="1_cjqb2"]
 [ext_resource type="Texture2D" uid="uid://doybg65nbt6wr" path="res://sprites/pirate_ships_godot_4x4.png" id="3_gsust"]
-[ext_resource type="Script" uid="uid://camflnmh4aitl" path="res://scripts/ilha_areia.gd" id="4_7w0oj"]
+[ext_resource type="Script" path="res://scripts/porto.gd" id="4_7w0oj"]
 [ext_resource type="Script" uid="uid://cuhr1i0f24emv" path="res://scripts/character_body_2d.gd" id="4_gsust"]
-[ext_resource type="Texture2D" uid="uid://dpujblifk1gv4" path="res://images-removebg-preview.png" id="5_7w0oj"]
+
+[ext_resource type="Texture2D" path="res://sprites/ilha_no_mar.png" id="portos"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_riqys"]
 size = Vector2(69, 84)
@@ -121,7 +122,7 @@ position = Vector2(580, 325)
 scale = Vector2(1.1279297, 0.62890625)
 texture = ExtResource("1_cjqb2")
 
-[node name="CharacterBody2D" type="CharacterBody2D" parent="." unique_id=648025382]
+[node name="CharacterBody2D" type="CharacterBody2D" parent="." unique_id=648025382 groups=["barco"]]
 position = Vector2(593, 337)
 script = ExtResource("4_gsust")
 metadata/_edit_group_ = true
@@ -136,20 +137,31 @@ scale = Vector2(0.48888877, 0.38863635)
 sprite_frames = SubResource("SpriteFrames_bhunq")
 animation = &"baixo"
 
-[node name="Camera2D" type="Camera2D" parent="CharacterBody2D" unique_id=1606068923]
 
-[node name="Area2D" type="Area2D" parent="." unique_id=1984017107]
-position = Vector2(442, 359)
+[node name="PortoPraia" type="Area2D" parent="." unique_id=1984017107]
+position = Vector2(296, 372)
 script = ExtResource("4_7w0oj")
 metadata/_edit_group_ = true
 
-[node name="Sprite2D" type="Sprite2D" parent="Area2D" unique_id=220859722]
-position = Vector2(3, -3)
-scale = Vector2(0.214, 0.214)
-texture = ExtResource("5_7w0oj")
+[node name="Sprite2D" type="Sprite2D" parent="PortoPraia" unique_id=220859722]
+texture = ExtResource("portos")
+texture_filter = 1
+scale = Vector2(1.5, 1.5)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=826932842]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PortoPraia" unique_id=826932842]
 position = Vector2(1, 5)
 shape = SubResource("CircleShape2D_bhunq")
 
-[connection signal="body_entered" from="Area2D" to="Area2D" method="_on_body_entered"]
+[node name="Nome" type="Label" parent="PortoPraia"]
+offset_left = -70.0
+offset_right = 70.0
+offset_top = -97.0
+offset_bottom = -68.0
+theme_override_colors/font_outline_color = Color(0.06, 0.15, 0.21, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 22
+text = "Desembarcar"
+horizontal_alignment = 1
+mouse_filter = 2
+
+[connection signal="body_entered" from="PortoPraia" to="PortoPraia" method="_on_body_entered"]

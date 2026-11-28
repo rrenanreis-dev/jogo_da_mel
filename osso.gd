@@ -1,9 +1,12 @@
 extends Area2D
 
+var chave_buraco: String
+
 func _ready():
 	body_entered.connect(_on_body_entered)
 
 func pular_do_buraco():
+	monitoring = false
 	var posicao_original = global_position
 	global_position = posicao_original - Vector2(0, 5)
 	scale = Vector2(0.2, 0.2)
@@ -21,9 +24,10 @@ func pular_do_buraco():
 	tween_queda.tween_property(self, "scale", Vector2(1.0, 1.0), 0.15)
 	
 	await tween_queda.finished
+	monitoring = true
 
 func _on_body_entered(body):
 	if body.is_in_group("player"):
 		if body.has_method("coletar_osso"):
-			body.coletar_osso()
+			body.coletar_osso(chave_buraco if not chave_buraco.is_empty() else str(get_path()))
 		queue_free()
