@@ -1,4 +1,4 @@
-# 🐾 Mel Encontrando Tesouros
+# 🐾 Mel Em Busca de Tesouros
 
 Jogo 2D de **ação, aventura e exploração** desenvolvido na **Godot Engine 4.7 (GDScript)** como projeto final da disciplina de **Fundamentos de Desenvolvimento de Jogos Digitais** (*Bacharelado em Sistemas de Informação* — Prof. Fábio Corsini).
 
