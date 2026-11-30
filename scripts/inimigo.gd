@@ -2,6 +2,8 @@ extends CharacterBody2D
 
 enum Estado { ANDAR, PREPARAR, ATACAR, RECUPERAR, RECUAR }
 
+const CENA_CURA: PackedScene = preload("res://cura.tscn")
+
 @export var velocidade := 110.0
 @export var dano := 1
 @export var vida_maxima := 3
@@ -35,6 +37,7 @@ var posicao_sprite: Vector2
 var ponto_desvio := Vector2.ZERO
 var intervalo_rota := 0.0
 var chave_buraco := ""
+var flash_dano := 0.0
 
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var area_dano: Area2D = $AreaDano
@@ -47,6 +50,10 @@ func _ready() -> void:
 	sprite.play(&"andar")
 
 func _physics_process(delta: float) -> void:
+	if flash_dano > 0.0:
+		flash_dano = maxf(0.0, flash_dano - delta)
+		if flash_dano <= 0.0 and estado != Estado.PREPARAR:
+			sprite.modulate = Color.WHITE
 	if morto or esta_acordando or Viagem.em_transicao:
 		return
 	if not is_instance_valid(player):
@@ -228,6 +235,12 @@ func executar_bote(delta: float) -> void:
 		recuperar(intervalo_ataque)
 
 func _draw() -> void:
+	if not morto and vida_atual < vida_maxima and vida_atual > 0:
+		var largura := 30.0
+		var topo := sprite.position.y - 30.0
+		draw_rect(Rect2(-largura * 0.5 - 1.0, topo - 1.0, largura + 2.0, 6.0), Color("#1b1410d8"))
+		var pct := float(vida_atual) / float(maxi(vida_maxima, 1))
+		draw_rect(Rect2(-largura * 0.5, topo, largura * pct, 4.0), Color("#e85d52"))
 	if estado == Estado.PREPARAR:
 		var progresso := 1.0 - clampf(tempo / maxf(tempo_aviso, 0.01), 0.0, 1.0)
 		var aviso := Color("#eeb371")
@@ -274,7 +287,8 @@ func levar_dano(quantidade: int) -> void:
 		return
 	vida_atual = maxi(0, vida_atual - quantidade)
 	sprite.position = posicao_sprite
-	sprite.modulate = Color.WHITE
+	sprite.modulate = Color(2.2, 1.8, 1.8, 1.0)
+	flash_dano = 0.10
 	if vida_atual == 0:
 		morrer()
 		return
@@ -290,8 +304,26 @@ func guardar_estado_do_buraco() -> void:
 	if not chave_buraco.is_empty():
 		Viagem.inimigos_despertos[chave_buraco] = [global_position, vida_atual]
 
+func _tentar_soltar_cura() -> void:
+	if not is_instance_valid(player) or player.vida_atual >= player.vida_maxima:
+		return
+	if randf() > 0.35:
+		return
+	var cena := get_tree().current_scene
+	if not cena:
+		return
+	var coracao := CENA_CURA.instantiate() as Area2D
+	coracao.persistente = false
+	var camada := cena.get_node_or_null("Curas") as Node2D
+	var pai: Node2D = camada if camada else cena as Node2D
+	coracao.position = pai.to_local(global_position)
+	pai.add_child(coracao)
+
 func morrer() -> void:
 	morto = true
+	Viagem.inimigos_derrotados += 1
+	Viagem.adicionar_pontos(100)
+	Som.tocar("derrota_inimigo", -4.0, 0.08)
 	guardar_estado_do_buraco()
 	estado = Estado.RECUPERAR
 	queue_redraw()
@@ -300,6 +332,7 @@ func morrer() -> void:
 	area_dano.set_deferred("monitoring", false)
 	sprite.play(&"derrota")
 	await sprite.animation_finished
+	_tentar_soltar_cura()
 	var tween := create_tween()
 	tween.tween_property(sprite, "modulate:a", 0.0, 0.24)
 	tween.tween_callback(queue_free)

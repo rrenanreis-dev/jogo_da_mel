@@ -12,12 +12,15 @@ func _unhandled_input(evento: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 
 func jogar() -> void:
+	Som.tocar("botao")
 	Viagem.novo_jogo()
 
 func sair() -> void:
+	Som.tocar("botao")
 	get_tree().quit()
 
 func mostrar_controles(mostrar: bool) -> void:
+	Som.tocar("botao")
 	botoes.visible = not mostrar
 	instrucoes.visible = mostrar
 	if mostrar:

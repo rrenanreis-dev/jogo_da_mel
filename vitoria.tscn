@@ -1,0 +1,114 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/vitoria.gd" id="tela"]
+[ext_resource type="Texture2D" path="res://mel_menu_godot.png" id="arte"]
+
+[sub_resource type="StyleBoxFlat" id="painel"]
+content_margin_left = 34.0
+content_margin_top = 26.0
+content_margin_right = 34.0
+content_margin_bottom = 26.0
+bg_color = Color(0.11, 0.08, 0.13, 0.94)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.92, 0.72, 0.36, 1)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_left = 14
+corner_radius_bottom_right = 14
+
+[sub_resource type="StyleBoxFlat" id="botao"]
+bg_color = Color(0.45, 0.24, 0.15, 1)
+border_width_bottom = 2
+border_color = Color(0.92, 0.72, 0.36, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_left = 6
+corner_radius_bottom_right = 6
+
+[sub_resource type="StyleBoxFlat" id="realce"]
+bg_color = Color(0.62, 0.35, 0.19, 1)
+border_width_bottom = 2
+border_color = Color(1, 0.88, 0.56, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_left = 6
+corner_radius_bottom_right = 6
+
+[node name="Vitoria" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("tela")
+
+[node name="Paisagem" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+texture = ExtResource("arte")
+expand_mode = 1
+stretch_mode = 6
+mouse_filter = 2
+
+[node name="Sombra" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.06, 0.04, 0.09, 0.58)
+mouse_filter = 2
+
+[node name="Centro" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Painel" type="PanelContainer" parent="Centro"]
+custom_minimum_size = Vector2(440, 0)
+theme_override_styles/panel = SubResource("painel")
+
+[node name="Opcoes" type="VBoxContainer" parent="Centro/Painel"]
+theme_override_constants/separation = 12
+
+[node name="Titulo" type="Label" parent="Centro/Painel/Opcoes"]
+theme_override_colors/font_color = Color(1, 0.87, 0.48, 1)
+theme_override_font_sizes/font_size = 40
+text = "Tesouro Encontrado!"
+horizontal_alignment = 1
+
+[node name="Subtitulo" type="Label" parent="Centro/Painel/Opcoes"]
+theme_override_colors/font_color = Color(0.98, 0.90, 0.78, 1)
+theme_override_font_sizes/font_size = 19
+text = "A Mel encontrou todos os ossos da ilha!"
+horizontal_alignment = 1
+
+[node name="Resumo" type="Label" parent="Centro/Painel/Opcoes"]
+theme_override_colors/font_color = Color(0.86, 0.79, 0.67, 1)
+theme_override_font_sizes/font_size = 18
+horizontal_alignment = 1
+
+[node name="JogarNovamente" type="Button" parent="Centro/Painel/Opcoes"]
+custom_minimum_size = Vector2(0, 48)
+theme_override_colors/font_color = Color(1, 0.92, 0.74, 1)
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("botao")
+theme_override_styles/hover = SubResource("realce")
+theme_override_styles/pressed = SubResource("realce")
+text = "Nova expedição"
+
+[node name="Menu" type="Button" parent="Centro/Painel/Opcoes"]
+custom_minimum_size = Vector2(0, 44)
+theme_override_colors/font_color = Color(1, 0.92, 0.74, 1)
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("botao")
+theme_override_styles/hover = SubResource("realce")
+theme_override_styles/pressed = SubResource("realce")
+text = "Voltar ao menu"
+
+[connection signal="pressed" from="Centro/Painel/Opcoes/JogarNovamente" to="." method="jogar_novamente"]
+[connection signal="pressed" from="Centro/Painel/Opcoes/Menu" to="." method="voltar"]

@@ -1,35 +1,31 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://7bnwrcpwi67p"]
 
-[ext_resource type="Script" path="res://scripts/ilha_aberta.gd" id="ilha"]
-[ext_resource type="Texture2D" path="res://sprites/ilha_aberta.png" id="mapa"]
-[ext_resource type="Script" path="res://scripts/barquinho.gd" id="barco"]
-[ext_resource type="Texture2D" path="res://sprites/portos.png" id="porto"]
-[ext_resource type="PackedScene" path="res://player.tscn" id="player"]
-[ext_resource type="PackedScene" path="res://cura.tscn" id="cura"]
-[ext_resource type="PackedScene" path="res://buraco_inimigo.tscn" id="buraco_inimigo"]
-[ext_resource type="PackedScene" path="res://osso.tscn" id="osso"]
-[ext_resource type="PackedScene" path="res://Inimigo.tscn" id="Inimigo"]
-[ext_resource type="PackedScene" path="res://escorpiao.tscn" id="escorpiao"]
-[ext_resource type="PackedScene" path="res://cobra.tscn" id="cobra"]
-[ext_resource type="PackedScene" path="res://onca.tscn" id="onca"]
-[ext_resource type="PackedScene" path="res://macaco.tscn" id="macaco"]
-[ext_resource type="PackedScene" path="res://toupeira.tscn" id="toupeira"]
-[ext_resource type="PackedScene" path="res://raposa_das_neves.tscn" id="raposa_das_neves"]
-[ext_resource type="PackedScene" path="res://gaivota.tscn" id="gaivota"]
-[ext_resource type="PackedScene" path="res://jacare.tscn" id="jacare"]
-[ext_resource type="PackedScene" path="res://besouro.tscn" id="besouro"]
-[ext_resource type="PackedScene" path="res://javali.tscn" id="javali"]
 [ext_resource type="PackedScene" path="res://aranha.tscn" id="aranha"]
-[ext_resource type="PackedScene" path="res://morcego.tscn" id="morcego"]
-[ext_resource type="PackedScene" path="res://lobo.tscn" id="lobo"]
-[ext_resource type="PackedScene" path="res://coruja.tscn" id="coruja"]
-[ext_resource type="PackedScene" path="res://arminho.tscn" id="arminho"]
-
 [ext_resource type="PackedScene" path="res://arara.tscn" id="arara"]
-[ext_resource type="Texture2D" path="res://sprites/cenario_caribe.png" id="cenario"]
-
-[sub_resource type="CircleShape2D" id="R12"]
-radius = 36.0
+[ext_resource type="PackedScene" path="res://arminho.tscn" id="arminho"]
+[ext_resource type="Script" uid="uid://gwb6pq03rvs5" path="res://scripts/barquinho.gd" id="barco"]
+[ext_resource type="PackedScene" path="res://besouro.tscn" id="besouro"]
+[ext_resource type="PackedScene" uid="uid://4j6sig7ibmah" path="res://buraco_inimigo.tscn" id="buraco_inimigo"]
+[ext_resource type="Texture2D" uid="uid://buh3j0pjol04b" path="res://sprites/cenario_caribe.png" id="cenario"]
+[ext_resource type="PackedScene" path="res://cobra.tscn" id="cobra"]
+[ext_resource type="PackedScene" path="res://coruja.tscn" id="coruja"]
+[ext_resource type="PackedScene" path="res://cura.tscn" id="cura"]
+[ext_resource type="PackedScene" path="res://escorpiao.tscn" id="escorpiao"]
+[ext_resource type="PackedScene" path="res://gaivota.tscn" id="gaivota"]
+[ext_resource type="Script" uid="uid://w0ouquugh8i8" path="res://scripts/ilha_aberta.gd" id="ilha"]
+[ext_resource type="PackedScene" uid="uid://bhj41j8b3r81u" path="res://Inimigo.tscn" id="Inimigo"]
+[ext_resource type="PackedScene" path="res://jacare.tscn" id="jacare"]
+[ext_resource type="PackedScene" path="res://javali.tscn" id="javali"]
+[ext_resource type="PackedScene" path="res://lobo.tscn" id="lobo"]
+[ext_resource type="PackedScene" uid="uid://y16qdfehv11d" path="res://macaco.tscn" id="macaco"]
+[ext_resource type="Texture2D" uid="uid://dc3g6hrfa8a5e" path="res://sprites/ilha_aberta.png" id="mapa"]
+[ext_resource type="PackedScene" path="res://morcego.tscn" id="morcego"]
+[ext_resource type="PackedScene" path="res://onca.tscn" id="onca"]
+[ext_resource type="PackedScene" uid="uid://byxc4b2jbgqoh" path="res://osso.tscn" id="osso"]
+[ext_resource type="PackedScene" uid="uid://bunibty2s218d" path="res://player.tscn" id="player"]
+[ext_resource type="Texture2D" uid="uid://dxuglk1ux2b2y" path="res://sprites/portos.png" id="porto"]
+[ext_resource type="PackedScene" path="res://raposa_das_neves.tscn" id="raposa_das_neves"]
+[ext_resource type="PackedScene" path="res://toupeira.tscn" id="toupeira"]
 
 [sub_resource type="CircleShape2D" id="Tronco"]
 radius = 22.0
@@ -37,1130 +33,1107 @@ radius = 22.0
 [sub_resource type="CircleShape2D" id="Rocha"]
 radius = 30.0
 
-[node name="IlhaAberta" type="Node2D"]
-texture_filter = 1
+[sub_resource type="CircleShape2D" id="R12"]
+radius = 36.0
+
+[node name="IlhaAberta" type="Node2D" unique_id=532956203]
 y_sort_enabled = true
+texture_filter = 1
 script = ExtResource("ilha")
 
-[node name="Mapa" type="Sprite2D" parent="."]
+[node name="Mapa" type="Sprite2D" parent="." unique_id=1705690248]
 z_index = -20
+scale = Vector2(3, 3)
 texture = ExtResource("mapa")
 centered = false
-scale = Vector2(3, 3)
 
-[node name="Terreno" type="StaticBody2D" parent="."]
+[node name="Terreno" type="StaticBody2D" parent="." unique_id=1186574508]
 collision_layer = 2
 collision_mask = 0
 
-[node name="Costa" type="CollisionPolygon2D" parent="Terreno"]
+[node name="Costa" type="CollisionPolygon2D" parent="Terreno" unique_id=1093994284]
 build_mode = 1
 polygon = PackedVector2Array(453, 360, 783, 183, 1152, 225, 1362, 126, 1878, 183, 2235, 114, 2667, 240, 3015, 180, 3300, 387, 3432, 630, 3405, 822, 3642, 1047, 3582, 1356, 3696, 1578, 3594, 1872, 3387, 1986, 3435, 2328, 3144, 2526, 2793, 2580, 2583, 2682, 2145, 2676, 1914, 2766, 1464, 2694, 1188, 2727, 930, 2607, 693, 2637, 447, 2394, 336, 2145, 372, 1887, 222, 1716, 270, 1326, 192, 1104, 324, 873, 270, 624)
 
-[node name="Obstaculo01" type="CollisionShape2D" parent="Terreno"]
+[node name="Obstaculo01" type="CollisionShape2D" parent="Terreno" unique_id=2005314054]
 position = Vector2(600, 2089)
 shape = SubResource("Tronco")
 
-[node name="Obstaculo02" type="CollisionShape2D" parent="Terreno"]
+[node name="Obstaculo02" type="CollisionShape2D" parent="Terreno" unique_id=1267806878]
 position = Vector2(1256, 2392)
 shape = SubResource("Tronco")
 
-[node name="Obstaculo03" type="CollisionShape2D" parent="Terreno"]
+[node name="Obstaculo03" type="CollisionShape2D" parent="Terreno" unique_id=1743664197]
 position = Vector2(2066, 2535)
 shape = SubResource("Rocha")
 
-[node name="Obstaculo04" type="CollisionShape2D" parent="Terreno"]
+[node name="Obstaculo04" type="CollisionShape2D" parent="Terreno" unique_id=1810310453]
 position = Vector2(2618, 2145)
 shape = SubResource("Tronco")
 
-[node name="Obstaculo05" type="CollisionShape2D" parent="Terreno"]
+[node name="Obstaculo05" type="CollisionShape2D" parent="Terreno" unique_id=1336883359]
 position = Vector2(3038, 2452)
 shape = SubResource("Tronco")
 
-[node name="Obstaculo06" type="CollisionShape2D" parent="Terreno"]
+[node name="Obstaculo06" type="CollisionShape2D" parent="Terreno" unique_id=1900429524]
 position = Vector2(3150, 2025)
 shape = SubResource("Tronco")
 
-[node name="Obstaculo07" type="CollisionShape2D" parent="Terreno"]
+[node name="Obstaculo07" type="CollisionShape2D" parent="Terreno" unique_id=2144450324]
 position = Vector2(1669, 2152)
 shape = SubResource("Tronco")
 
-[node name="Obstaculo08" type="CollisionShape2D" parent="Terreno"]
+[node name="Obstaculo08" type="CollisionShape2D" parent="Terreno" unique_id=28425515]
 position = Vector2(1144, 2599)
 shape = SubResource("Tronco")
 
-[node name="Obstaculo09" type="CollisionShape2D" parent="Terreno"]
+[node name="Obstaculo09" type="CollisionShape2D" parent="Terreno" unique_id=1358606598]
 position = Vector2(825, 2055)
 shape = SubResource("Rocha")
 
-[node name="Obstaculo10" type="CollisionShape2D" parent="Terreno"]
+[node name="Obstaculo10" type="CollisionShape2D" parent="Terreno" unique_id=1393033102]
 position = Vector2(465, 1072)
 shape = SubResource("Rocha")
 
-[node name="Obstaculo11" type="CollisionShape2D" parent="Terreno"]
+[node name="Obstaculo11" type="CollisionShape2D" parent="Terreno" unique_id=203437286]
 position = Vector2(638, 1219)
 shape = SubResource("Tronco")
 
-[node name="Obstaculo12" type="CollisionShape2D" parent="Terreno"]
+[node name="Obstaculo12" type="CollisionShape2D" parent="Terreno" unique_id=1841498153]
 position = Vector2(769, 1744)
 shape = SubResource("Tronco")
 
-[node name="Obstaculo13" type="CollisionShape2D" parent="Terreno"]
+[node name="Obstaculo13" type="CollisionShape2D" parent="Terreno" unique_id=752679478]
 position = Vector2(975, 1350)
 shape = SubResource("Tronco")
 
-[node name="Obstaculo14" type="CollisionShape2D" parent="Terreno"]
+[node name="Obstaculo14" type="CollisionShape2D" parent="Terreno" unique_id=1265859347]
 position = Vector2(1031, 1635)
 shape = SubResource("Tronco")
 
-[node name="Obstaculo15" type="CollisionShape2D" parent="Terreno"]
+[node name="Obstaculo15" type="CollisionShape2D" parent="Terreno" unique_id=884041044]
 position = Vector2(1174, 1106)
 shape = SubResource("Rocha")
 
-[node name="Obstaculo16" type="CollisionShape2D" parent="Terreno"]
+[node name="Obstaculo16" type="CollisionShape2D" parent="Terreno" unique_id=111115770]
 position = Vector2(1249, 1864)
 shape = SubResource("Tronco")
 
-[node name="Obstaculo17" type="CollisionShape2D" parent="Terreno"]
+[node name="Obstaculo17" type="CollisionShape2D" parent="Terreno" unique_id=402913204]
 position = Vector2(1339, 1268)
 shape = SubResource("Tronco")
 
-[node name="Obstaculo18" type="CollisionShape2D" parent="Terreno"]
+[node name="Obstaculo18" type="CollisionShape2D" parent="Terreno" unique_id=459307655]
 position = Vector2(1388, 1736)
 shape = SubResource("Tronco")
 
-[node name="Obstaculo19" type="CollisionShape2D" parent="Terreno"]
+[node name="Obstaculo19" type="CollisionShape2D" parent="Terreno" unique_id=1155326148]
 position = Vector2(1639, 1125)
 shape = SubResource("Tronco")
 
-[node name="Obstaculo20" type="CollisionShape2D" parent="Terreno"]
+[node name="Obstaculo20" type="CollisionShape2D" parent="Terreno" unique_id=250695536]
 position = Vector2(1778, 1230)
 shape = SubResource("Rocha")
 
-[node name="Obstaculo21" type="CollisionShape2D" parent="Terreno"]
+[node name="Obstaculo21" type="CollisionShape2D" parent="Terreno" unique_id=1662601098]
 position = Vector2(1916, 1534)
 shape = SubResource("Tronco")
 
-[node name="Obstaculo22" type="CollisionShape2D" parent="Terreno"]
+[node name="Obstaculo22" type="CollisionShape2D" parent="Terreno" unique_id=1869961643]
 position = Vector2(1995, 1185)
 shape = SubResource("Tronco")
 
-[node name="Obstaculo23" type="CollisionShape2D" parent="Terreno"]
+[node name="Obstaculo23" type="CollisionShape2D" parent="Terreno" unique_id=1125944718]
 position = Vector2(2104, 1755)
 shape = SubResource("Tronco")
 
-[node name="Obstaculo24" type="CollisionShape2D" parent="Terreno"]
+[node name="Obstaculo24" type="CollisionShape2D" parent="Terreno" unique_id=1304191528]
 position = Vector2(2152, 1448)
 shape = SubResource("Tronco")
 
-[node name="Obstaculo25" type="CollisionShape2D" parent="Terreno"]
+[node name="Obstaculo25" type="CollisionShape2D" parent="Terreno" unique_id=1254652227]
 position = Vector2(2299, 1609)
 shape = SubResource("Rocha")
 
-[node name="Obstaculo26" type="CollisionShape2D" parent="Terreno"]
+[node name="Obstaculo26" type="CollisionShape2D" parent="Terreno" unique_id=1211048962]
 position = Vector2(2332, 1856)
 shape = SubResource("Tronco")
 
-[node name="Obstaculo27" type="CollisionShape2D" parent="Terreno"]
+[node name="Obstaculo27" type="CollisionShape2D" parent="Terreno" unique_id=1139161140]
 position = Vector2(2554, 1102)
 shape = SubResource("Tronco")
 
-[node name="Obstaculo28" type="CollisionShape2D" parent="Terreno"]
+[node name="Obstaculo28" type="CollisionShape2D" parent="Terreno" unique_id=96606240]
 position = Vector2(2651, 1298)
 shape = SubResource("Tronco")
 
-[node name="Obstaculo29" type="CollisionShape2D" parent="Terreno"]
+[node name="Obstaculo29" type="CollisionShape2D" parent="Terreno" unique_id=762747894]
 position = Vector2(2715, 1766)
 shape = SubResource("Tronco")
 
-[node name="Obstaculo30" type="CollisionShape2D" parent="Terreno"]
+[node name="Obstaculo30" type="CollisionShape2D" parent="Terreno" unique_id=1435099745]
 position = Vector2(2888, 1642)
 shape = SubResource("Rocha")
 
-[node name="Obstaculo31" type="CollisionShape2D" parent="Terreno"]
+[node name="Obstaculo31" type="CollisionShape2D" parent="Terreno" unique_id=542847852]
 position = Vector2(3019, 1410)
 shape = SubResource("Tronco")
 
-[node name="Obstaculo32" type="CollisionShape2D" parent="Terreno"]
+[node name="Obstaculo32" type="CollisionShape2D" parent="Terreno" unique_id=1126419092]
 position = Vector2(3229, 1159)
 shape = SubResource("Tronco")
 
-[node name="Obstaculo33" type="CollisionShape2D" parent="Terreno"]
+[node name="Obstaculo33" type="CollisionShape2D" parent="Terreno" unique_id=2073215171]
 position = Vector2(3371, 1444)
 shape = SubResource("Tronco")
 
-[node name="Obstaculo34" type="CollisionShape2D" parent="Terreno"]
+[node name="Obstaculo34" type="CollisionShape2D" parent="Terreno" unique_id=1988900916]
 position = Vector2(3349, 1822)
 shape = SubResource("Tronco")
 
-[node name="Obstaculo35" type="CollisionShape2D" parent="Terreno"]
+[node name="Obstaculo35" type="CollisionShape2D" parent="Terreno" unique_id=2134290305]
 position = Vector2(600, 529)
 shape = SubResource("Rocha")
 
-[node name="Obstaculo36" type="CollisionShape2D" parent="Terreno"]
+[node name="Obstaculo36" type="CollisionShape2D" parent="Terreno" unique_id=153585867]
 position = Vector2(851, 379)
 shape = SubResource("Rocha")
 
-[node name="Obstaculo37" type="CollisionShape2D" parent="Terreno"]
+[node name="Obstaculo37" type="CollisionShape2D" parent="Terreno" unique_id=112133546]
 position = Vector2(1178, 585)
 shape = SubResource("Rocha")
 
-[node name="Obstaculo38" type="CollisionShape2D" parent="Terreno"]
+[node name="Obstaculo38" type="CollisionShape2D" parent="Terreno" unique_id=1831890827]
 position = Vector2(1305, 409)
 shape = SubResource("Rocha")
 
-[node name="Obstaculo39" type="CollisionShape2D" parent="Terreno"]
+[node name="Obstaculo39" type="CollisionShape2D" parent="Terreno" unique_id=1834568661]
 position = Vector2(1605, 510)
 shape = SubResource("Rocha")
 
-[node name="Obstaculo40" type="CollisionShape2D" parent="Terreno"]
+[node name="Obstaculo40" type="CollisionShape2D" parent="Terreno" unique_id=960440383]
 position = Vector2(1748, 739)
 shape = SubResource("Rocha")
 
-[node name="Obstaculo41" type="CollisionShape2D" parent="Terreno"]
+[node name="Obstaculo41" type="CollisionShape2D" parent="Terreno" unique_id=1732242512]
 position = Vector2(2059, 401)
 shape = SubResource("Rocha")
 
-[node name="Obstaculo42" type="CollisionShape2D" parent="Terreno"]
+[node name="Obstaculo42" type="CollisionShape2D" parent="Terreno" unique_id=736649675]
 position = Vector2(2302, 739)
 shape = SubResource("Rocha")
 
-[node name="Obstaculo43" type="CollisionShape2D" parent="Terreno"]
+[node name="Obstaculo43" type="CollisionShape2D" parent="Terreno" unique_id=1705368077]
 position = Vector2(2561, 398)
 shape = SubResource("Rocha")
 
-[node name="Obstaculo44" type="CollisionShape2D" parent="Terreno"]
+[node name="Obstaculo44" type="CollisionShape2D" parent="Terreno" unique_id=1099484224]
 position = Vector2(2828, 562)
 shape = SubResource("Rocha")
 
-[node name="Obstaculo45" type="CollisionShape2D" parent="Terreno"]
+[node name="Obstaculo45" type="CollisionShape2D" parent="Terreno" unique_id=1449175419]
 position = Vector2(3161, 596)
 shape = SubResource("Rocha")
 
-[node name="Obstaculo46" type="CollisionShape2D" parent="Terreno"]
+[node name="Obstaculo46" type="CollisionShape2D" parent="Terreno" unique_id=454840741]
 position = Vector2(3278, 424)
 shape = SubResource("Rocha")
 
-[node name="Obstaculo47" type="CollisionShape2D" parent="Terreno"]
+[node name="Obstaculo47" type="CollisionShape2D" parent="Terreno" unique_id=659550427]
 position = Vector2(2899, 870)
 shape = SubResource("Rocha")
 
-[node name="Marco48" type="CollisionShape2D" parent="Terreno"]
+[node name="Marco48" type="CollisionShape2D" parent="Terreno" unique_id=728132501]
 position = Vector2(513, 2274)
 shape = SubResource("Rocha")
 
-[node name="Marco49" type="CollisionShape2D" parent="Terreno"]
+[node name="Marco49" type="CollisionShape2D" parent="Terreno" unique_id=1044211217]
 position = Vector2(1440, 2166)
 shape = SubResource("Rocha")
 
-[node name="Marco50" type="CollisionShape2D" parent="Terreno"]
+[node name="Marco50" type="CollisionShape2D" parent="Terreno" unique_id=310848654]
 position = Vector2(2790, 2148)
 shape = SubResource("Rocha")
 
-[node name="Marco51" type="CollisionShape2D" parent="Terreno"]
+[node name="Marco51" type="CollisionShape2D" parent="Terreno" unique_id=160672783]
 position = Vector2(3090, 1494)
 shape = SubResource("Rocha")
 
-[node name="Marco52" type="CollisionShape2D" parent="Terreno"]
+[node name="Marco52" type="CollisionShape2D" parent="Terreno" unique_id=88081155]
 position = Vector2(1887, 1035)
 shape = SubResource("Rocha")
 
-[node name="Marco53" type="CollisionShape2D" parent="Terreno"]
+[node name="Marco53" type="CollisionShape2D" parent="Terreno" unique_id=772708276]
 position = Vector2(2145, 432)
 shape = SubResource("Rocha")
 
-[node name="Marco54" type="CollisionShape2D" parent="Terreno"]
+[node name="Marco54" type="CollisionShape2D" parent="Terreno" unique_id=2017109353]
 position = Vector2(750, 1428)
 shape = SubResource("Rocha")
 
-[node name="Marco55" type="CollisionShape2D" parent="Terreno"]
+[node name="Marco55" type="CollisionShape2D" parent="Terreno" unique_id=1047376385]
 position = Vector2(3264, 1725)
 shape = SubResource("Tronco")
 
-[node name="Marco56" type="CollisionShape2D" parent="Terreno"]
+[node name="Marco56" type="CollisionShape2D" parent="Terreno" unique_id=271298146]
 position = Vector2(825, 1950)
 shape = SubResource("Tronco")
 
-[node name="Marco57" type="CollisionShape2D" parent="Terreno"]
+[node name="Marco57" type="CollisionShape2D" parent="Terreno" unique_id=1139384231]
 position = Vector2(2115, 2205)
 shape = SubResource("Tronco")
 
-[node name="Marco58" type="CollisionShape2D" parent="Terreno"]
+[node name="Marco58" type="CollisionShape2D" parent="Terreno" unique_id=947402279]
 position = Vector2(2316, 2193)
 shape = SubResource("Tronco")
 
-[node name="Marco59" type="CollisionShape2D" parent="Terreno"]
+[node name="Marco59" type="CollisionShape2D" parent="Terreno" unique_id=1151045813]
 position = Vector2(3048, 2268)
 shape = SubResource("Tronco")
 
-[node name="TroncoExtra1614" type="CollisionShape2D" parent="Terreno"]
+[node name="TroncoExtra1614" type="CollisionShape2D" parent="Terreno" unique_id=1209324010]
 position = Vector2(1614, 2466)
 shape = SubResource("Tronco")
 
-[node name="TroncoExtra1908" type="CollisionShape2D" parent="Terreno"]
+[node name="TroncoExtra1908" type="CollisionShape2D" parent="Terreno" unique_id=958963328]
 position = Vector2(1908, 2448)
 shape = SubResource("Tronco")
 
-[node name="TroncoExtra1461" type="CollisionShape2D" parent="Terreno"]
+[node name="TroncoExtra1461" type="CollisionShape2D" parent="Terreno" unique_id=4697616]
 position = Vector2(1461, 2373)
 shape = SubResource("Tronco")
 
-[node name="TroncoExtra633" type="CollisionShape2D" parent="Terreno"]
+[node name="TroncoExtra633" type="CollisionShape2D" parent="Terreno" unique_id=1788234395]
 position = Vector2(633, 2265)
 shape = SubResource("Tronco")
 
-[node name="TroncoExtra2853" type="CollisionShape2D" parent="Terreno"]
+[node name="TroncoExtra2853" type="CollisionShape2D" parent="Terreno" unique_id=677185363]
 position = Vector2(2853, 2079)
 shape = SubResource("Tronco")
 
-[node name="TroncoExtra2805" type="CollisionShape2D" parent="Terreno"]
+[node name="TroncoExtra2805" type="CollisionShape2D" parent="Terreno" unique_id=115412418]
 position = Vector2(2805, 1644)
 shape = SubResource("Tronco")
 
-[node name="TroncoExtra1074" type="CollisionShape2D" parent="Terreno"]
+[node name="TroncoExtra1074" type="CollisionShape2D" parent="Terreno" unique_id=1498471404]
 position = Vector2(1074, 1245)
 shape = SubResource("Tronco")
 
-[node name="Objetos" type="Node2D" parent="."]
+[node name="Objetos" type="Node2D" parent="." unique_id=1651403956]
 y_sort_enabled = true
 
-[node name="Objeto01" type="Sprite2D" parent="Objetos"]
+[node name="Objeto01" type="Sprite2D" parent="Objetos" unique_id=1064204509]
 position = Vector2(600, 2089)
 scale = Vector2(3, 3)
-offset = Vector2(0, -27)
 texture = ExtResource("cenario")
+offset = Vector2(0, -27)
 hframes = 9
-frame = 0
 
-[node name="Objeto02" type="Sprite2D" parent="Objetos"]
+[node name="Objeto02" type="Sprite2D" parent="Objetos" unique_id=2081792902]
 position = Vector2(1256, 2392)
 scale = Vector2(3, 3)
-offset = Vector2(0, -27)
 texture = ExtResource("cenario")
+offset = Vector2(0, -27)
 hframes = 9
-frame = 0
 
-[node name="Objeto03" type="Sprite2D" parent="Objetos"]
+[node name="Objeto03" type="Sprite2D" parent="Objetos" unique_id=2116338642]
 position = Vector2(2066, 2535)
 scale = Vector2(3, 3)
-offset = Vector2(0, -27)
 texture = ExtResource("cenario")
+offset = Vector2(0, -27)
 hframes = 9
 frame = 1
 
-[node name="Objeto04" type="Sprite2D" parent="Objetos"]
+[node name="Objeto04" type="Sprite2D" parent="Objetos" unique_id=1831121153]
 position = Vector2(2618, 2145)
 scale = Vector2(3, 3)
-offset = Vector2(0, -27)
 texture = ExtResource("cenario")
+offset = Vector2(0, -27)
 hframes = 9
-frame = 0
 
-[node name="Objeto05" type="Sprite2D" parent="Objetos"]
+[node name="Objeto05" type="Sprite2D" parent="Objetos" unique_id=2145830904]
 position = Vector2(3038, 2452)
 scale = Vector2(3, 3)
-offset = Vector2(0, -27)
 texture = ExtResource("cenario")
+offset = Vector2(0, -27)
 hframes = 9
-frame = 0
 
-[node name="Objeto06" type="Sprite2D" parent="Objetos"]
+[node name="Objeto06" type="Sprite2D" parent="Objetos" unique_id=608174862]
 position = Vector2(3150, 2025)
 scale = Vector2(3, 3)
-offset = Vector2(0, -27)
 texture = ExtResource("cenario")
+offset = Vector2(0, -27)
 hframes = 9
 frame = 2
 
-[node name="Objeto07" type="Sprite2D" parent="Objetos"]
+[node name="Objeto07" type="Sprite2D" parent="Objetos" unique_id=2091582480]
 position = Vector2(1669, 2152)
 scale = Vector2(3, 3)
-offset = Vector2(0, -27)
 texture = ExtResource("cenario")
+offset = Vector2(0, -27)
 hframes = 9
-frame = 0
 
-[node name="Objeto08" type="Sprite2D" parent="Objetos"]
+[node name="Objeto08" type="Sprite2D" parent="Objetos" unique_id=1159931139]
 position = Vector2(1144, 2599)
 scale = Vector2(3, 3)
-offset = Vector2(0, -27)
 texture = ExtResource("cenario")
+offset = Vector2(0, -27)
 hframes = 9
-frame = 0
 
-[node name="Objeto09" type="Sprite2D" parent="Objetos"]
+[node name="Objeto09" type="Sprite2D" parent="Objetos" unique_id=618446907]
 position = Vector2(825, 2055)
 scale = Vector2(3, 3)
-offset = Vector2(0, -27)
 texture = ExtResource("cenario")
+offset = Vector2(0, -27)
 hframes = 9
 frame = 1
 
-[node name="Objeto10" type="Sprite2D" parent="Objetos"]
+[node name="Objeto10" type="Sprite2D" parent="Objetos" unique_id=1055657508]
 position = Vector2(465, 1072)
 scale = Vector2(3, 3)
-offset = Vector2(0, -27)
 texture = ExtResource("cenario")
+offset = Vector2(0, -27)
 hframes = 9
 frame = 3
 
-[node name="Objeto11" type="Sprite2D" parent="Objetos"]
+[node name="Objeto11" type="Sprite2D" parent="Objetos" unique_id=670577245]
 position = Vector2(638, 1219)
 scale = Vector2(3, 3)
-offset = Vector2(0, -27)
 texture = ExtResource("cenario")
+offset = Vector2(0, -27)
 hframes = 9
 frame = 2
 
-[node name="Objeto12" type="Sprite2D" parent="Objetos"]
+[node name="Objeto12" type="Sprite2D" parent="Objetos" unique_id=2120159541]
 position = Vector2(769, 1744)
 scale = Vector2(3, 3)
-offset = Vector2(0, -27)
 texture = ExtResource("cenario")
+offset = Vector2(0, -27)
 hframes = 9
 frame = 2
 
-[node name="Objeto13" type="Sprite2D" parent="Objetos"]
+[node name="Objeto13" type="Sprite2D" parent="Objetos" unique_id=1831847189]
 position = Vector2(975, 1350)
 scale = Vector2(3, 3)
-offset = Vector2(0, -27)
 texture = ExtResource("cenario")
+offset = Vector2(0, -27)
 hframes = 9
 frame = 2
 
-[node name="Objeto14" type="Sprite2D" parent="Objetos"]
+[node name="Objeto14" type="Sprite2D" parent="Objetos" unique_id=1130081359]
 position = Vector2(1031, 1635)
 scale = Vector2(3, 3)
-offset = Vector2(0, -27)
 texture = ExtResource("cenario")
+offset = Vector2(0, -27)
 hframes = 9
 frame = 2
 
-[node name="Objeto15" type="Sprite2D" parent="Objetos"]
+[node name="Objeto15" type="Sprite2D" parent="Objetos" unique_id=700883966]
 position = Vector2(1174, 1106)
 scale = Vector2(3, 3)
-offset = Vector2(0, -27)
 texture = ExtResource("cenario")
+offset = Vector2(0, -27)
 hframes = 9
 frame = 3
 
-[node name="Objeto16" type="Sprite2D" parent="Objetos"]
+[node name="Objeto16" type="Sprite2D" parent="Objetos" unique_id=410000533]
 position = Vector2(1249, 1864)
 scale = Vector2(3, 3)
-offset = Vector2(0, -27)
 texture = ExtResource("cenario")
+offset = Vector2(0, -27)
 hframes = 9
 frame = 2
 
-[node name="Objeto17" type="Sprite2D" parent="Objetos"]
+[node name="Objeto17" type="Sprite2D" parent="Objetos" unique_id=1424739265]
 position = Vector2(1339, 1268)
 scale = Vector2(3, 3)
-offset = Vector2(0, -27)
 texture = ExtResource("cenario")
+offset = Vector2(0, -27)
 hframes = 9
 frame = 2
 
-[node name="Objeto18" type="Sprite2D" parent="Objetos"]
+[node name="Objeto18" type="Sprite2D" parent="Objetos" unique_id=1252200213]
 position = Vector2(1388, 1736)
 scale = Vector2(3, 3)
-offset = Vector2(0, -27)
 texture = ExtResource("cenario")
+offset = Vector2(0, -27)
 hframes = 9
 frame = 2
 
-[node name="Objeto19" type="Sprite2D" parent="Objetos"]
+[node name="Objeto19" type="Sprite2D" parent="Objetos" unique_id=1900832074]
 position = Vector2(1639, 1125)
 scale = Vector2(3, 3)
-offset = Vector2(0, -27)
 texture = ExtResource("cenario")
+offset = Vector2(0, -27)
 hframes = 9
 frame = 2
 
-[node name="Objeto20" type="Sprite2D" parent="Objetos"]
+[node name="Objeto20" type="Sprite2D" parent="Objetos" unique_id=509351758]
 position = Vector2(1778, 1230)
 scale = Vector2(3, 3)
-offset = Vector2(0, -27)
 texture = ExtResource("cenario")
+offset = Vector2(0, -27)
 hframes = 9
 frame = 3
 
-[node name="Objeto21" type="Sprite2D" parent="Objetos"]
+[node name="Objeto21" type="Sprite2D" parent="Objetos" unique_id=1192988680]
 position = Vector2(1916, 1534)
 scale = Vector2(3, 3)
-offset = Vector2(0, -27)
 texture = ExtResource("cenario")
+offset = Vector2(0, -27)
 hframes = 9
 frame = 2
 
-[node name="Objeto22" type="Sprite2D" parent="Objetos"]
+[node name="Objeto22" type="Sprite2D" parent="Objetos" unique_id=168593023]
 position = Vector2(1995, 1185)
 scale = Vector2(3, 3)
-offset = Vector2(0, -27)
 texture = ExtResource("cenario")
+offset = Vector2(0, -27)
 hframes = 9
 frame = 2
 
-[node name="Objeto23" type="Sprite2D" parent="Objetos"]
+[node name="Objeto23" type="Sprite2D" parent="Objetos" unique_id=1185809394]
 position = Vector2(2104, 1755)
 scale = Vector2(3, 3)
-offset = Vector2(0, -27)
 texture = ExtResource("cenario")
+offset = Vector2(0, -27)
 hframes = 9
 frame = 2
 
-[node name="Objeto24" type="Sprite2D" parent="Objetos"]
+[node name="Objeto24" type="Sprite2D" parent="Objetos" unique_id=1152274094]
 position = Vector2(2152, 1448)
 scale = Vector2(3, 3)
-offset = Vector2(0, -27)
 texture = ExtResource("cenario")
+offset = Vector2(0, -27)
 hframes = 9
 frame = 2
 
-[node name="Objeto25" type="Sprite2D" parent="Objetos"]
+[node name="Objeto25" type="Sprite2D" parent="Objetos" unique_id=892487939]
 position = Vector2(2299, 1609)
 scale = Vector2(3, 3)
-offset = Vector2(0, -27)
 texture = ExtResource("cenario")
+offset = Vector2(0, -27)
 hframes = 9
 frame = 3
 
-[node name="Objeto26" type="Sprite2D" parent="Objetos"]
+[node name="Objeto26" type="Sprite2D" parent="Objetos" unique_id=1165117623]
 position = Vector2(2332, 1856)
 scale = Vector2(3, 3)
-offset = Vector2(0, -27)
 texture = ExtResource("cenario")
+offset = Vector2(0, -27)
 hframes = 9
 frame = 2
 
-[node name="Objeto27" type="Sprite2D" parent="Objetos"]
+[node name="Objeto27" type="Sprite2D" parent="Objetos" unique_id=1622507474]
 position = Vector2(2554, 1102)
 scale = Vector2(3, 3)
-offset = Vector2(0, -27)
 texture = ExtResource("cenario")
+offset = Vector2(0, -27)
 hframes = 9
 frame = 2
 
-[node name="Objeto28" type="Sprite2D" parent="Objetos"]
+[node name="Objeto28" type="Sprite2D" parent="Objetos" unique_id=1652424666]
 position = Vector2(2651, 1298)
 scale = Vector2(3, 3)
-offset = Vector2(0, -27)
 texture = ExtResource("cenario")
+offset = Vector2(0, -27)
 hframes = 9
 frame = 2
 
-[node name="Objeto29" type="Sprite2D" parent="Objetos"]
+[node name="Objeto29" type="Sprite2D" parent="Objetos" unique_id=1028232939]
 position = Vector2(2715, 1766)
 scale = Vector2(3, 3)
-offset = Vector2(0, -27)
 texture = ExtResource("cenario")
+offset = Vector2(0, -27)
 hframes = 9
 frame = 2
 
-[node name="Objeto30" type="Sprite2D" parent="Objetos"]
+[node name="Objeto30" type="Sprite2D" parent="Objetos" unique_id=1206769453]
 position = Vector2(2888, 1642)
 scale = Vector2(3, 3)
-offset = Vector2(0, -27)
 texture = ExtResource("cenario")
+offset = Vector2(0, -27)
 hframes = 9
 frame = 3
 
-[node name="Objeto31" type="Sprite2D" parent="Objetos"]
+[node name="Objeto31" type="Sprite2D" parent="Objetos" unique_id=1923053552]
 position = Vector2(3019, 1410)
 scale = Vector2(3, 3)
-offset = Vector2(0, -27)
 texture = ExtResource("cenario")
+offset = Vector2(0, -27)
 hframes = 9
 frame = 2
 
-[node name="Objeto32" type="Sprite2D" parent="Objetos"]
+[node name="Objeto32" type="Sprite2D" parent="Objetos" unique_id=1022708977]
 position = Vector2(3229, 1159)
 scale = Vector2(3, 3)
-offset = Vector2(0, -27)
 texture = ExtResource("cenario")
+offset = Vector2(0, -27)
 hframes = 9
 frame = 2
 
-[node name="Objeto33" type="Sprite2D" parent="Objetos"]
+[node name="Objeto33" type="Sprite2D" parent="Objetos" unique_id=506808431]
 position = Vector2(3371, 1444)
 scale = Vector2(3, 3)
-offset = Vector2(0, -27)
 texture = ExtResource("cenario")
+offset = Vector2(0, -27)
 hframes = 9
 frame = 2
 
-[node name="Objeto34" type="Sprite2D" parent="Objetos"]
+[node name="Objeto34" type="Sprite2D" parent="Objetos" unique_id=1260062869]
 position = Vector2(3349, 1822)
 scale = Vector2(3, 3)
-offset = Vector2(0, -27)
 texture = ExtResource("cenario")
+offset = Vector2(0, -27)
 hframes = 9
 frame = 2
 
-[node name="Objeto35" type="Sprite2D" parent="Objetos"]
-position = Vector2(600, 529)
+[node name="Objeto35" type="Sprite2D" parent="Objetos" unique_id=1627712460]
+position = Vector2(597, 509)
 scale = Vector2(3, 3)
-offset = Vector2(0, -27)
 texture = ExtResource("cenario")
+offset = Vector2(0, -27)
 hframes = 9
 frame = 4
 
-[node name="Objeto36" type="Sprite2D" parent="Objetos"]
+[node name="Objeto36" type="Sprite2D" parent="Objetos" unique_id=992036188]
 position = Vector2(851, 379)
 scale = Vector2(3, 3)
-offset = Vector2(0, -27)
 texture = ExtResource("cenario")
+offset = Vector2(0, -27)
 hframes = 9
 frame = 5
 
-[node name="Objeto37" type="Sprite2D" parent="Objetos"]
+[node name="Objeto37" type="Sprite2D" parent="Objetos" unique_id=1004634962]
 position = Vector2(1178, 585)
 scale = Vector2(3, 3)
-offset = Vector2(0, -27)
 texture = ExtResource("cenario")
+offset = Vector2(0, -27)
 hframes = 9
 frame = 4
 
-[node name="Objeto38" type="Sprite2D" parent="Objetos"]
+[node name="Objeto38" type="Sprite2D" parent="Objetos" unique_id=1962646229]
 position = Vector2(1305, 409)
 scale = Vector2(3, 3)
-offset = Vector2(0, -27)
 texture = ExtResource("cenario")
+offset = Vector2(0, -27)
 hframes = 9
 frame = 4
 
-[node name="Objeto39" type="Sprite2D" parent="Objetos"]
+[node name="Objeto39" type="Sprite2D" parent="Objetos" unique_id=932723808]
 position = Vector2(1605, 510)
 scale = Vector2(3, 3)
-offset = Vector2(0, -27)
 texture = ExtResource("cenario")
+offset = Vector2(0, -27)
 hframes = 9
 frame = 4
 
-[node name="Objeto40" type="Sprite2D" parent="Objetos"]
+[node name="Objeto40" type="Sprite2D" parent="Objetos" unique_id=1035428799]
 position = Vector2(1748, 739)
 scale = Vector2(3, 3)
-offset = Vector2(0, -27)
 texture = ExtResource("cenario")
+offset = Vector2(0, -27)
 hframes = 9
 frame = 5
 
-[node name="Objeto41" type="Sprite2D" parent="Objetos"]
+[node name="Objeto41" type="Sprite2D" parent="Objetos" unique_id=2056269893]
 position = Vector2(2059, 401)
 scale = Vector2(3, 3)
-offset = Vector2(0, -27)
 texture = ExtResource("cenario")
+offset = Vector2(0, -27)
 hframes = 9
 frame = 4
 
-[node name="Objeto42" type="Sprite2D" parent="Objetos"]
+[node name="Objeto42" type="Sprite2D" parent="Objetos" unique_id=249384080]
 position = Vector2(2302, 739)
 scale = Vector2(3, 3)
-offset = Vector2(0, -27)
 texture = ExtResource("cenario")
+offset = Vector2(0, -27)
 hframes = 9
 frame = 4
 
-[node name="Objeto43" type="Sprite2D" parent="Objetos"]
+[node name="Objeto43" type="Sprite2D" parent="Objetos" unique_id=1047184943]
 position = Vector2(2561, 398)
 scale = Vector2(3, 3)
-offset = Vector2(0, -27)
 texture = ExtResource("cenario")
+offset = Vector2(0, -27)
 hframes = 9
 frame = 4
 
-[node name="Objeto44" type="Sprite2D" parent="Objetos"]
+[node name="Objeto44" type="Sprite2D" parent="Objetos" unique_id=1421678134]
 position = Vector2(2828, 562)
 scale = Vector2(3, 3)
-offset = Vector2(0, -27)
 texture = ExtResource("cenario")
+offset = Vector2(0, -27)
 hframes = 9
 frame = 5
 
-[node name="Objeto45" type="Sprite2D" parent="Objetos"]
+[node name="Objeto45" type="Sprite2D" parent="Objetos" unique_id=1893707898]
 position = Vector2(3161, 596)
 scale = Vector2(3, 3)
-offset = Vector2(0, -27)
 texture = ExtResource("cenario")
+offset = Vector2(0, -27)
 hframes = 9
 frame = 4
 
-[node name="Objeto46" type="Sprite2D" parent="Objetos"]
+[node name="Objeto46" type="Sprite2D" parent="Objetos" unique_id=1549487653]
 position = Vector2(3278, 424)
 scale = Vector2(3, 3)
-offset = Vector2(0, -27)
 texture = ExtResource("cenario")
+offset = Vector2(0, -27)
 hframes = 9
 frame = 4
 
-[node name="Objeto47" type="Sprite2D" parent="Objetos"]
+[node name="Objeto47" type="Sprite2D" parent="Objetos" unique_id=2061593491]
 position = Vector2(2899, 870)
 scale = Vector2(3, 3)
-offset = Vector2(0, -27)
 texture = ExtResource("cenario")
+offset = Vector2(0, -27)
 hframes = 9
 frame = 4
 
-[node name="Objeto48" type="Sprite2D" parent="Objetos"]
+[node name="Objeto48" type="Sprite2D" parent="Objetos" unique_id=1698020352]
 position = Vector2(513, 2274)
 scale = Vector2(3, 3)
-offset = Vector2(0, -27)
 texture = ExtResource("cenario")
+offset = Vector2(0, -27)
 hframes = 9
 frame = 6
 
-[node name="Objeto49" type="Sprite2D" parent="Objetos"]
+[node name="Objeto49" type="Sprite2D" parent="Objetos" unique_id=209358099]
 position = Vector2(1440, 2166)
 scale = Vector2(3, 3)
-offset = Vector2(0, -27)
 texture = ExtResource("cenario")
+offset = Vector2(0, -27)
 hframes = 9
 frame = 7
 
-[node name="Objeto50" type="Sprite2D" parent="Objetos"]
+[node name="Objeto50" type="Sprite2D" parent="Objetos" unique_id=648139996]
 position = Vector2(2790, 2148)
 scale = Vector2(3, 3)
-offset = Vector2(0, -27)
 texture = ExtResource("cenario")
+offset = Vector2(0, -27)
 hframes = 9
 frame = 8
 
-[node name="Objeto51" type="Sprite2D" parent="Objetos"]
+[node name="Objeto51" type="Sprite2D" parent="Objetos" unique_id=1082055722]
 position = Vector2(3090, 1494)
 scale = Vector2(3, 3)
-offset = Vector2(0, -27)
 texture = ExtResource("cenario")
+offset = Vector2(0, -27)
 hframes = 9
 frame = 7
 
-[node name="Objeto52" type="Sprite2D" parent="Objetos"]
+[node name="Objeto52" type="Sprite2D" parent="Objetos" unique_id=861329540]
 position = Vector2(1887, 1035)
 scale = Vector2(3, 3)
-offset = Vector2(0, -27)
 texture = ExtResource("cenario")
+offset = Vector2(0, -27)
 hframes = 9
 frame = 5
 
-[node name="Objeto53" type="Sprite2D" parent="Objetos"]
+[node name="Objeto53" type="Sprite2D" parent="Objetos" unique_id=54029346]
 position = Vector2(2145, 432)
 scale = Vector2(3, 3)
-offset = Vector2(0, -27)
 texture = ExtResource("cenario")
+offset = Vector2(0, -27)
 hframes = 9
 frame = 8
 
-[node name="Objeto54" type="Sprite2D" parent="Objetos"]
+[node name="Objeto54" type="Sprite2D" parent="Objetos" unique_id=180637378]
 position = Vector2(750, 1428)
 scale = Vector2(3, 3)
-offset = Vector2(0, -27)
 texture = ExtResource("cenario")
+offset = Vector2(0, -27)
 hframes = 9
 frame = 3
 
-[node name="Objeto55" type="Sprite2D" parent="Objetos"]
+[node name="Objeto55" type="Sprite2D" parent="Objetos" unique_id=2129057860]
 position = Vector2(3264, 1725)
 scale = Vector2(3, 3)
-offset = Vector2(0, -27)
 texture = ExtResource("cenario")
+offset = Vector2(0, -27)
 hframes = 9
-frame = 0
 
-[node name="Objeto56" type="Sprite2D" parent="Objetos"]
+[node name="Objeto56" type="Sprite2D" parent="Objetos" unique_id=365587270]
 position = Vector2(825, 1950)
 scale = Vector2(3, 3)
-offset = Vector2(0, -27)
 texture = ExtResource("cenario")
+offset = Vector2(0, -27)
 hframes = 9
-frame = 0
 
-[node name="Objeto57" type="Sprite2D" parent="Objetos"]
+[node name="Objeto57" type="Sprite2D" parent="Objetos" unique_id=220437630]
 position = Vector2(2115, 2205)
 scale = Vector2(3, 3)
-offset = Vector2(0, -27)
 texture = ExtResource("cenario")
+offset = Vector2(0, -27)
 hframes = 9
-frame = 0
 
-[node name="Objeto58" type="Sprite2D" parent="Objetos"]
+[node name="Objeto58" type="Sprite2D" parent="Objetos" unique_id=1168132720]
 position = Vector2(2316, 2193)
 scale = Vector2(3, 3)
-offset = Vector2(0, -27)
 texture = ExtResource("cenario")
+offset = Vector2(0, -27)
 hframes = 9
-frame = 0
 
-[node name="Objeto59" type="Sprite2D" parent="Objetos"]
+[node name="Objeto59" type="Sprite2D" parent="Objetos" unique_id=2016191659]
 position = Vector2(3048, 2268)
 scale = Vector2(3, 3)
-offset = Vector2(0, -27)
 texture = ExtResource("cenario")
+offset = Vector2(0, -27)
 hframes = 9
-frame = 0
 
-[node name="Extra1614" type="Sprite2D" parent="Objetos"]
+[node name="Extra1614" type="Sprite2D" parent="Objetos" unique_id=1855377049]
 position = Vector2(1614, 2466)
 scale = Vector2(3, 3)
-offset = Vector2(0, -27)
 texture = ExtResource("cenario")
+offset = Vector2(0, -27)
 hframes = 9
-frame = 0
 
-[node name="Extra1908" type="Sprite2D" parent="Objetos"]
+[node name="Extra1908" type="Sprite2D" parent="Objetos" unique_id=138179222]
 position = Vector2(1908, 2448)
 scale = Vector2(3, 3)
-offset = Vector2(0, -27)
 texture = ExtResource("cenario")
+offset = Vector2(0, -27)
 hframes = 9
-frame = 0
 
-[node name="Extra1461" type="Sprite2D" parent="Objetos"]
+[node name="Extra1461" type="Sprite2D" parent="Objetos" unique_id=237505390]
 position = Vector2(1461, 2373)
 scale = Vector2(3, 3)
-offset = Vector2(0, -27)
 texture = ExtResource("cenario")
+offset = Vector2(0, -27)
 hframes = 9
-frame = 0
 
-[node name="Extra633" type="Sprite2D" parent="Objetos"]
+[node name="Extra633" type="Sprite2D" parent="Objetos" unique_id=1336898216]
 position = Vector2(633, 2265)
 scale = Vector2(3, 3)
-offset = Vector2(0, -27)
 texture = ExtResource("cenario")
+offset = Vector2(0, -27)
 hframes = 9
-frame = 0
 
-[node name="Extra2853" type="Sprite2D" parent="Objetos"]
+[node name="Extra2853" type="Sprite2D" parent="Objetos" unique_id=1911873467]
 position = Vector2(2853, 2079)
 scale = Vector2(3, 3)
-offset = Vector2(0, -27)
 texture = ExtResource("cenario")
+offset = Vector2(0, -27)
 hframes = 9
-frame = 0
 
-[node name="Extra2805" type="Sprite2D" parent="Objetos"]
+[node name="Extra2805" type="Sprite2D" parent="Objetos" unique_id=1844210287]
 position = Vector2(2805, 1644)
 scale = Vector2(3, 3)
-offset = Vector2(0, -27)
 texture = ExtResource("cenario")
+offset = Vector2(0, -27)
 hframes = 9
 frame = 3
 
-[node name="Extra1074" type="Sprite2D" parent="Objetos"]
+[node name="Extra1074" type="Sprite2D" parent="Objetos" unique_id=796752432]
 position = Vector2(1074, 1245)
 scale = Vector2(3, 3)
-offset = Vector2(0, -27)
 texture = ExtResource("cenario")
+offset = Vector2(0, -27)
 hframes = 9
 frame = 3
 
-[node name="Buracos" type="Node2D" parent="."]
+[node name="Buracos" type="Node2D" parent="." unique_id=1000987892]
 z_index = -1
 
-[node name="Praia" type="Node2D" parent="Buracos"]
+[node name="Praia" type="Node2D" parent="Buracos" unique_id=940165117]
 
-[node name="Buraco01" parent="Buracos/Praia" instance=ExtResource("buraco_inimigo")]
+[node name="Buraco01" parent="Buracos/Praia" unique_id=1185450978 instance=ExtResource("buraco_inimigo")]
 position = Vector2(705, 2228)
-bioma = 0
-cena_inimigo = ExtResource("Inimigo")
 cena_osso = ExtResource("osso")
 
-[node name="Buraco02" parent="Buracos/Praia" instance=ExtResource("buraco_inimigo")]
+[node name="Buraco02" parent="Buracos/Praia" unique_id=1693996903 instance=ExtResource("buraco_inimigo")]
 position = Vector2(926, 2408)
-bioma = 0
 cena_inimigo = ExtResource("escorpiao")
 cena_osso = ExtResource("osso")
 
-[node name="Buraco03" parent="Buracos/Praia" instance=ExtResource("buraco_inimigo")]
+[node name="Buraco03" parent="Buracos/Praia" unique_id=1152951129 instance=ExtResource("buraco_inimigo")]
 position = Vector2(1121, 2182)
-bioma = 0
 cena_inimigo = ExtResource("jacare")
 cena_osso = ExtResource("osso")
 
-[node name="Buraco04" parent="Buracos/Praia" instance=ExtResource("buraco_inimigo")]
+[node name="Buraco04" parent="Buracos/Praia" unique_id=1346576475 instance=ExtResource("buraco_inimigo")]
 position = Vector2(1481, 2374)
-bioma = 0
-cena_inimigo = ExtResource("Inimigo")
 cena_osso = ExtResource("osso")
 
-[node name="Buraco05" parent="Buracos/Praia" instance=ExtResource("buraco_inimigo")]
+[node name="Buraco05" parent="Buracos/Praia" unique_id=1881991977 instance=ExtResource("buraco_inimigo")]
 position = Vector2(1732, 2509)
-bioma = 0
 cena_inimigo = ExtResource("escorpiao")
 cena_osso = ExtResource("osso")
 
-[node name="Buraco06" parent="Buracos/Praia" instance=ExtResource("buraco_inimigo")]
+[node name="Buraco06" parent="Buracos/Praia" unique_id=2086791351 instance=ExtResource("buraco_inimigo")]
 position = Vector2(2096, 2306)
-bioma = 0
 cena_inimigo = ExtResource("jacare")
 cena_osso = ExtResource("osso")
 
-[node name="Buraco07" parent="Buracos/Praia" instance=ExtResource("buraco_inimigo")]
+[node name="Buraco07" parent="Buracos/Praia" unique_id=1342908103 instance=ExtResource("buraco_inimigo")]
 position = Vector2(2370, 2411)
-bioma = 0
-cena_inimigo = ExtResource("Inimigo")
 cena_osso = ExtResource("osso")
 
-[node name="Buraco08" parent="Buracos/Praia" instance=ExtResource("buraco_inimigo")]
+[node name="Buraco08" parent="Buracos/Praia" unique_id=1234604767 instance=ExtResource("buraco_inimigo")]
 position = Vector2(2839, 2329)
-bioma = 0
 cena_inimigo = ExtResource("escorpiao")
 cena_osso = ExtResource("osso")
 
-[node name="Buraco09" parent="Buracos/Praia" instance=ExtResource("buraco_inimigo")]
+[node name="Buraco09" parent="Buracos/Praia" unique_id=1333295954 instance=ExtResource("buraco_inimigo")]
 position = Vector2(3131, 2239)
-bioma = 0
 cena_inimigo = ExtResource("jacare")
 cena_osso = ExtResource("osso")
 
-[node name="Floresta" type="Node2D" parent="Buracos"]
+[node name="Floresta" type="Node2D" parent="Buracos" unique_id=1038184492]
 
-[node name="Buraco01" parent="Buracos/Floresta" instance=ExtResource("buraco_inimigo")]
+[node name="Buraco01" parent="Buracos/Floresta" unique_id=64377324 instance=ExtResource("buraco_inimigo")]
 position = Vector2(581, 1541)
 bioma = 1
 cena_inimigo = ExtResource("toupeira")
 cena_osso = ExtResource("osso")
 
-[node name="Buraco02" parent="Buracos/Floresta" instance=ExtResource("buraco_inimigo")]
+[node name="Buraco02" parent="Buracos/Floresta" unique_id=669981373 instance=ExtResource("buraco_inimigo")]
 position = Vector2(874, 1234)
 bioma = 1
 cena_inimigo = ExtResource("cobra")
 cena_osso = ExtResource("osso")
 
-[node name="Buraco03" parent="Buracos/Floresta" instance=ExtResource("buraco_inimigo")]
+[node name="Buraco03" parent="Buracos/Floresta" unique_id=1613570870 instance=ExtResource("buraco_inimigo")]
 position = Vector2(1196, 1541)
 bioma = 1
 cena_inimigo = ExtResource("aranha")
 cena_osso = ExtResource("osso")
 
-[node name="Buraco04" parent="Buracos/Floresta" instance=ExtResource("buraco_inimigo")]
+[node name="Buraco04" parent="Buracos/Floresta" unique_id=1516338179 instance=ExtResource("buraco_inimigo")]
 position = Vector2(1515, 1358)
 bioma = 1
 cena_inimigo = ExtResource("toupeira")
 cena_osso = ExtResource("osso")
 
-[node name="Buraco05" parent="Buracos/Floresta" instance=ExtResource("buraco_inimigo")]
+[node name="Buraco05" parent="Buracos/Floresta" unique_id=1573151673 instance=ExtResource("buraco_inimigo")]
 position = Vector2(1811, 1706)
 bioma = 1
 cena_inimigo = ExtResource("cobra")
 cena_osso = ExtResource("osso")
 
-[node name="Buraco06" parent="Buracos/Floresta" instance=ExtResource("buraco_inimigo")]
+[node name="Buraco06" parent="Buracos/Floresta" unique_id=1186713945 instance=ExtResource("buraco_inimigo")]
 position = Vector2(2231, 1275)
 bioma = 1
 cena_inimigo = ExtResource("aranha")
 cena_osso = ExtResource("osso")
 
-[node name="Buraco07" parent="Buracos/Floresta" instance=ExtResource("buraco_inimigo")]
+[node name="Buraco07" parent="Buracos/Floresta" unique_id=235282416 instance=ExtResource("buraco_inimigo")]
 position = Vector2(2599, 1492)
 bioma = 1
 cena_inimigo = ExtResource("toupeira")
 cena_osso = ExtResource("osso")
 
-[node name="Buraco08" parent="Buracos/Floresta" instance=ExtResource("buraco_inimigo")]
+[node name="Buraco08" parent="Buracos/Floresta" unique_id=469134689 instance=ExtResource("buraco_inimigo")]
 position = Vector2(2921, 1275)
 bioma = 1
 cena_inimigo = ExtResource("cobra")
 cena_osso = ExtResource("osso")
 
-[node name="Buraco09" parent="Buracos/Floresta" instance=ExtResource("buraco_inimigo")]
+[node name="Buraco09" parent="Buracos/Floresta" unique_id=1043723397 instance=ExtResource("buraco_inimigo")]
 position = Vector2(3322, 1672)
 bioma = 1
 cena_inimigo = ExtResource("aranha")
 cena_osso = ExtResource("osso")
 
-[node name="Neve" type="Node2D" parent="Buracos"]
+[node name="Neve" type="Node2D" parent="Buracos" unique_id=1169354724]
 
-[node name="Buraco01" parent="Buracos/Neve" instance=ExtResource("buraco_inimigo")]
+[node name="Buraco01" parent="Buracos/Neve" unique_id=783337362 instance=ExtResource("buraco_inimigo")]
 position = Vector2(784, 675)
 bioma = 2
 cena_inimigo = ExtResource("raposa_das_neves")
 cena_osso = ExtResource("osso")
 
-[node name="Buraco02" parent="Buracos/Neve" instance=ExtResource("buraco_inimigo")]
+[node name="Buraco02" parent="Buracos/Neve" unique_id=924547881 instance=ExtResource("buraco_inimigo")]
 position = Vector2(1058, 439)
 bioma = 2
 cena_inimigo = ExtResource("lobo")
 cena_osso = ExtResource("osso")
 
-[node name="Buraco03" parent="Buracos/Neve" instance=ExtResource("buraco_inimigo")]
+[node name="Buraco03" parent="Buracos/Neve" unique_id=1931530467 instance=ExtResource("buraco_inimigo")]
 position = Vector2(1444, 660)
 bioma = 2
 cena_inimigo = ExtResource("arminho")
 cena_osso = ExtResource("osso")
 
-[node name="Buraco04" parent="Buracos/Neve" instance=ExtResource("buraco_inimigo")]
+[node name="Buraco04" parent="Buracos/Neve" unique_id=576449578 instance=ExtResource("buraco_inimigo")]
 position = Vector2(1815, 435)
 bioma = 2
 cena_inimigo = ExtResource("raposa_das_neves")
 cena_osso = ExtResource("osso")
 
-[node name="Buraco05" parent="Buracos/Neve" instance=ExtResource("buraco_inimigo")]
+[node name="Buraco05" parent="Buracos/Neve" unique_id=1011165511 instance=ExtResource("buraco_inimigo")]
 position = Vector2(2021, 765)
 bioma = 2
 cena_inimigo = ExtResource("lobo")
 cena_osso = ExtResource("osso")
 
-[node name="Buraco06" parent="Buracos/Neve" instance=ExtResource("buraco_inimigo")]
+[node name="Buraco06" parent="Buracos/Neve" unique_id=2142990821 instance=ExtResource("buraco_inimigo")]
 position = Vector2(2396, 544)
 bioma = 2
 cena_inimigo = ExtResource("arminho")
 cena_osso = ExtResource("osso")
 
-[node name="Buraco07" parent="Buracos/Neve" instance=ExtResource("buraco_inimigo")]
+[node name="Buraco07" parent="Buracos/Neve" unique_id=1753011434 instance=ExtResource("buraco_inimigo")]
 position = Vector2(2704, 750)
 bioma = 2
 cena_inimigo = ExtResource("raposa_das_neves")
 cena_osso = ExtResource("osso")
 
-[node name="Buraco08" parent="Buracos/Neve" instance=ExtResource("buraco_inimigo")]
+[node name="Buraco08" parent="Buracos/Neve" unique_id=933851607 instance=ExtResource("buraco_inimigo")]
 position = Vector2(3034, 469)
 bioma = 2
 cena_inimigo = ExtResource("lobo")
 cena_osso = ExtResource("osso")
 
-[node name="Buraco09" parent="Buracos/Neve" instance=ExtResource("buraco_inimigo")]
+[node name="Buraco09" parent="Buracos/Neve" unique_id=1692856485 instance=ExtResource("buraco_inimigo")]
 position = Vector2(3202, 818)
 bioma = 2
 cena_inimigo = ExtResource("arminho")
 cena_osso = ExtResource("osso")
 
-[node name="Destinos" type="Node2D" parent="."]
+[node name="Destinos" type="Node2D" parent="." unique_id=1276985270]
 
-[node name="Praia" type="Marker2D" parent="Destinos"]
+[node name="Praia" type="Marker2D" parent="Destinos" unique_id=518414509]
 position = Vector2(1746, 2286)
 
-[node name="Floresta" type="Marker2D" parent="Destinos"]
+[node name="Floresta" type="Marker2D" parent="Destinos" unique_id=1219760098]
 position = Vector2(1902, 1503)
 
-[node name="Neve" type="Marker2D" parent="Destinos"]
+[node name="Neve" type="Marker2D" parent="Destinos" unique_id=337127848]
 position = Vector2(1992, 546)
 
-[node name="Encontros" type="Node2D" parent="."]
+[node name="Encontros" type="Node2D" parent="." unique_id=877917529]
 y_sort_enabled = true
 
-[node name="Inimigo" parent="Encontros" instance=ExtResource("Inimigo")]
+[node name="Inimigo" parent="Encontros" unique_id=74389098 instance=ExtResource("Inimigo")]
 position = Vector2(870, 2239)
+alcance_perseguicao = 365.0
 deslocamento_patrulha = Vector2(96, 24)
-alcance_perseguicao = 365.0
 
-[node name="escorpiao" parent="Encontros" instance=ExtResource("escorpiao")]
+[node name="escorpiao" parent="Encontros" unique_id=1748626208 instance=ExtResource("escorpiao")]
 position = Vector2(2284, 2220)
+alcance_perseguicao = 365.0
 deslocamento_patrulha = Vector2(138, 36)
-alcance_perseguicao = 365.0
 
-[node name="cobra" parent="Encontros" instance=ExtResource("cobra")]
+[node name="cobra" parent="Encontros" unique_id=780710593 instance=ExtResource("cobra")]
 position = Vector2(922, 1432)
+alcance_perseguicao = 365.0
 deslocamento_patrulha = Vector2(138, -36)
-alcance_perseguicao = 365.0
 
-[node name="onca" parent="Encontros" instance=ExtResource("onca")]
+[node name="onca" parent="Encontros" unique_id=247190700 instance=ExtResource("onca")]
 position = Vector2(2501, 1462)
-deslocamento_patrulha = Vector2(156, 0)
 alcance_perseguicao = 365.0
+deslocamento_patrulha = Vector2(156, 0)
 
-[node name="macaco" parent="Encontros" instance=ExtResource("macaco")]
+[node name="macaco" parent="Encontros" unique_id=2104969708 instance=ExtResource("macaco")]
 position = Vector2(2812, 1166)
 
-[node name="toupeira" parent="Encontros" instance=ExtResource("toupeira")]
+[node name="toupeira" parent="Encontros" unique_id=444024240 instance=ExtResource("toupeira")]
 position = Vector2(1384, 1834)
+alcance_perseguicao = 365.0
 deslocamento_patrulha = Vector2(114, 24)
-alcance_perseguicao = 365.0
 
-[node name="raposa_das_neves" parent="Encontros" instance=ExtResource("raposa_das_neves")]
+[node name="raposa_das_neves" parent="Encontros" unique_id=636112141 instance=ExtResource("raposa_das_neves")]
 position = Vector2(2771, 622)
-deslocamento_patrulha = Vector2(108, -30)
 alcance_perseguicao = 365.0
+deslocamento_patrulha = Vector2(108, -30)
 
-[node name="GaivotaBrava" parent="Encontros" instance=ExtResource("gaivota")]
+[node name="GaivotaBrava" parent="Encontros" unique_id=1958795710 instance=ExtResource("gaivota")]
 position = Vector2(1230, 2272)
 deslocamento_patrulha = Vector2(132, 45)
 
-[node name="JacareDaCosta" parent="Encontros" instance=ExtResource("jacare")]
+[node name="JacareDaCosta" parent="Encontros" unique_id=1607500972 instance=ExtResource("jacare")]
 position = Vector2(2602, 2381)
 deslocamento_patrulha = Vector2(-99, 30)
 
-[node name="BesouroDaAreia" parent="Encontros" instance=ExtResource("besouro")]
+[node name="BesouroDaAreia" parent="Encontros" unique_id=1007510290 instance=ExtResource("besouro")]
 position = Vector2(3079, 2182)
 deslocamento_patrulha = Vector2(-144, -24)
 
-[node name="JavaliDaMata" parent="Encontros" instance=ExtResource("javali")]
+[node name="JavaliDaMata" parent="Encontros" unique_id=1478875061 instance=ExtResource("javali")]
 position = Vector2(1410, 1211)
 deslocamento_patrulha = Vector2(144, -18)
 
-[node name="AranhaDaMata" parent="Encontros" instance=ExtResource("aranha")]
+[node name="AranhaDaMata" parent="Encontros" unique_id=1350344588 instance=ExtResource("aranha")]
 position = Vector2(2246, 1748)
 deslocamento_patrulha = Vector2(-114, -36)
 
-[node name="MorcegoDaMata" parent="Encontros" instance=ExtResource("morcego")]
+[node name="MorcegoDaMata" parent="Encontros" unique_id=1451058618 instance=ExtResource("morcego")]
 position = Vector2(3184, 1485)
 deslocamento_patrulha = Vector2(-120, 30)
 
-[node name="LoboDaGeada" parent="Encontros" instance=ExtResource("lobo")]
+[node name="LoboDaGeada" parent="Encontros" unique_id=602065906 instance=ExtResource("lobo")]
 position = Vector2(1455, 574)
 deslocamento_patrulha = Vector2(144, 18)
 
-[node name="CorujaBranca" parent="Encontros" instance=ExtResource("coruja")]
+[node name="CorujaBranca" parent="Encontros" unique_id=1911732754 instance=ExtResource("coruja")]
 position = Vector2(2438, 664)
 deslocamento_patrulha = Vector2(-102, -36)
 
-[node name="ArminhoDaNeve" parent="Encontros" instance=ExtResource("arminho")]
+[node name="ArminhoDaNeve" parent="Encontros" unique_id=1584919635 instance=ExtResource("arminho")]
 position = Vector2(3064, 761)
 deslocamento_patrulha = Vector2(-105, -48)
 
-[node name="Curas" type="Node2D" parent="."]
+[node name="Curas" type="Node2D" parent="." unique_id=1901427038]
 z_index = -1
 
-[node name="Coracao01" parent="Curas" instance=ExtResource("cura")]
+[node name="Coracao01" parent="Curas" unique_id=593448452 instance=ExtResource("cura")]
 position = Vector2(1012, 2509)
 
-[node name="Coracao02" parent="Curas" instance=ExtResource("cura")]
+[node name="Coracao02" parent="Curas" unique_id=2081442424 instance=ExtResource("cura")]
 position = Vector2(1789, 2242)
 
-[node name="Coracao03" parent="Curas" instance=ExtResource("cura")]
+[node name="Coracao03" parent="Curas" unique_id=1422356523 instance=ExtResource("cura")]
 position = Vector2(2775, 2460)
 
-[node name="Coracao04" parent="Curas" instance=ExtResource("cura")]
+[node name="Coracao04" parent="Curas" unique_id=1629054999 instance=ExtResource("cura")]
 position = Vector2(761, 1365)
 
-[node name="Coracao05" parent="Curas" instance=ExtResource("cura")]
+[node name="Coracao05" parent="Curas" unique_id=1047022190 instance=ExtResource("cura")]
 position = Vector2(1980, 1399)
 
-[node name="Coracao06" parent="Curas" instance=ExtResource("cura")]
+[node name="Coracao06" parent="Curas" unique_id=927147935 instance=ExtResource("cura")]
 position = Vector2(3071, 1669)
 
-[node name="Coracao07" parent="Curas" instance=ExtResource("cura")]
+[node name="Coracao07" parent="Curas" unique_id=451547996 instance=ExtResource("cura")]
 position = Vector2(934, 611)
 
-[node name="Coracao08" parent="Curas" instance=ExtResource("cura")]
+[node name="Coracao08" parent="Curas" unique_id=562330880 instance=ExtResource("cura")]
 position = Vector2(2179, 596)
 
-[node name="Coracao09" parent="Curas" instance=ExtResource("cura")]
+[node name="Coracao09" parent="Curas" unique_id=1208615146 instance=ExtResource("cura")]
 position = Vector2(3052, 645)
 
-[node name="Embarcar" type="Area2D" parent="."]
+[node name="Embarcar" type="Area2D" parent="." unique_id=1367757277]
 position = Vector2(1759, 2644)
 script = ExtResource("barco")
 retorno_no_mar = Vector2(413, 365)
 
-[node name="Sprite" type="Sprite2D" parent="Embarcar"]
+[node name="Sprite" type="Sprite2D" parent="Embarcar" unique_id=1593341468]
 texture = ExtResource("porto")
 hframes = 3
 
-[node name="Colisao" type="CollisionShape2D" parent="Embarcar"]
+[node name="Colisao" type="CollisionShape2D" parent="Embarcar" unique_id=1379632867]
 shape = SubResource("R12")
 
-[node name="Placa" type="Label" parent="Embarcar"]
+[node name="Placa" type="Label" parent="Embarcar" unique_id=1328068082]
 z_index = 2
-offset_left = -80.0
-offset_top = 27.0
-offset_right = 80.0
+offset_left = -75.0
+offset_top = 37.0
+offset_right = 85.0
+offset_bottom = 63.0
+theme_override_colors/font_outline_color = Color(0.33549932, 0.33549938, 0.33549932, 1)
 theme_override_constants/outline_size = 7
-text = "Voltar ao barco"
+theme_override_font_sizes/font_size = 18
+text = "Voltar ao barco !"
 horizontal_alignment = 1
-mouse_filter = 2
 
-[node name="Mel" parent="." instance=ExtResource("player")]
+[node name="Mel" parent="." unique_id=944626858 instance=ExtResource("player")]
 position = Vector2(1759, 2396)
 
-[node name="Camera2D" parent="Mel" index="2"]
+[node name="Camera2D" parent="Mel" index="2" unique_id=1843627732]
 limit_left = 0
 limit_top = 0
 limit_right = 3840
@@ -1168,7 +1141,7 @@ limit_bottom = 2850
 position_smoothing_enabled = true
 position_smoothing_speed = 8.0
 
-[node name="Arara" parent="." instance=ExtResource("arara")]
+[node name="Arara" parent="." unique_id=1489203286 instance=ExtResource("arara")]
 
 [connection signal="body_entered" from="Embarcar" to="Embarcar" method="_on_body_entered"]
 

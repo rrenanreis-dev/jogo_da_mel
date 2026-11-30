@@ -1,62 +1,61 @@
 [gd_scene format=3 uid="uid://g4omkqwa07t3"]
 
-[ext_resource type="Texture2D" path="res://sprites/img-1782738631148-0.jpg" id="1_cjqb2"]
-[ext_resource type="Texture2D" uid="uid://doybg65nbt6wr" path="res://sprites/pirate_ships_godot_4x4.png" id="3_gsust"]
-[ext_resource type="Script" path="res://scripts/porto.gd" id="4_7w0oj"]
+[ext_resource type="Texture2D" uid="uid://bige0ynoy72al" path="res://sprites/img-1782738631148-0.jpg" id="1_cjqb2"]
+[ext_resource type="Texture2D" uid="uid://4tlpt5amcfk4" path="res://navio_mel_4x4.png" id="3_gsust"]
+[ext_resource type="Script" uid="uid://cawsfejbija1l" path="res://scripts/porto.gd" id="4_7w0oj"]
 [ext_resource type="Script" uid="uid://cuhr1i0f24emv" path="res://scripts/character_body_2d.gd" id="4_gsust"]
-
-[ext_resource type="Texture2D" path="res://sprites/ilha_no_mar.png" id="portos"]
+[ext_resource type="Texture2D" uid="uid://bvvu0i3xc12c1" path="res://ilha_mel_3biomas_v2.png" id="5_gsust"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_riqys"]
 size = Vector2(69, 84)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_7w0oj"]
 atlas = ExtResource("3_gsust")
-region = Rect2(0, 0, 180, 220)
+region = Rect2(0, 0, 256, 256)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_u76nb"]
 atlas = ExtResource("3_gsust")
-region = Rect2(180, 0, 180, 220)
+region = Rect2(256, 0, 256, 256)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_1pufc"]
 atlas = ExtResource("3_gsust")
-region = Rect2(360, 0, 180, 220)
+region = Rect2(512, 0, 256, 256)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_1j5dq"]
 atlas = ExtResource("3_gsust")
-region = Rect2(540, 0, 180, 220)
+region = Rect2(768, 0, 256, 256)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_poaha"]
 atlas = ExtResource("3_gsust")
-region = Rect2(0, 660, 180, 220)
+region = Rect2(0, 256, 256, 256)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_3a4s6"]
 atlas = ExtResource("3_gsust")
-region = Rect2(180, 660, 180, 220)
+region = Rect2(256, 256, 256, 256)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_7upxc"]
 atlas = ExtResource("3_gsust")
-region = Rect2(360, 660, 180, 220)
+region = Rect2(512, 256, 256, 256)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_i21g3"]
 atlas = ExtResource("3_gsust")
-region = Rect2(540, 660, 180, 220)
+region = Rect2(768, 256, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gsust"]
+atlas = ExtResource("3_gsust")
+region = Rect2(0, 768, 256, 256)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_cqn64"]
 atlas = ExtResource("3_gsust")
-region = Rect2(0, 220, 180, 220)
+region = Rect2(256, 768, 256, 256)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_5demf"]
 atlas = ExtResource("3_gsust")
-region = Rect2(360, 220, 180, 220)
+region = Rect2(512, 768, 256, 256)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ad6tg"]
 atlas = ExtResource("3_gsust")
-region = Rect2(180, 220, 180, 220)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_hymo2"]
-atlas = ExtResource("3_gsust")
-region = Rect2(540, 220, 180, 220)
+region = Rect2(768, 768, 256, 256)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_bhunq"]
 animations = [{
@@ -96,6 +95,9 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
+"texture": SubResource("AtlasTexture_gsust")
+}, {
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_cqn64")
 }, {
 "duration": 1.0,
@@ -103,29 +105,27 @@ animations = [{
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_ad6tg")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_hymo2")
 }],
 "loop": 1,
 "name": &"lado",
 "speed": 5.0
 }]
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_bhunq"]
-radius = 36.40055
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hymo2"]
+size = Vector2(229, 137)
+
+[sub_resource type="FontVariation" id="FontVariation_glbon"]
 
 [node name="ilhas" type="Node2D" unique_id=544440245]
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1285895080]
-position = Vector2(580, 325)
+position = Vector2(576.00006, 324)
 scale = Vector2(1.1279297, 0.62890625)
 texture = ExtResource("1_cjqb2")
 
 [node name="CharacterBody2D" type="CharacterBody2D" parent="." unique_id=648025382 groups=["barco"]]
-position = Vector2(593, 337)
+position = Vector2(923, 494)
 script = ExtResource("4_gsust")
-metadata/_edit_group_ = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D" unique_id=1805550875]
 position = Vector2(20.5, 32)
@@ -135,33 +135,32 @@ shape = SubResource("RectangleShape2D_riqys")
 position = Vector2(28.999989, 29.25)
 scale = Vector2(0.48888877, 0.38863635)
 sprite_frames = SubResource("SpriteFrames_bhunq")
-animation = &"baixo"
-
+animation = &"lado"
 
 [node name="PortoPraia" type="Area2D" parent="." unique_id=1984017107]
-position = Vector2(296, 372)
+position = Vector2(188, 119)
 script = ExtResource("4_7w0oj")
 metadata/_edit_group_ = true
 
 [node name="Sprite2D" type="Sprite2D" parent="PortoPraia" unique_id=220859722]
-texture = ExtResource("portos")
 texture_filter = 1
-scale = Vector2(1.5, 1.5)
+scale = Vector2(0.37890625, 0.3359375)
+texture = ExtResource("5_gsust")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="PortoPraia" unique_id=826932842]
-position = Vector2(1, 5)
-shape = SubResource("CircleShape2D_bhunq")
+shape = SubResource("RectangleShape2D_hymo2")
 
-[node name="Nome" type="Label" parent="PortoPraia"]
-offset_left = -70.0
-offset_right = 70.0
-offset_top = -97.0
-offset_bottom = -68.0
-theme_override_colors/font_outline_color = Color(0.06, 0.15, 0.21, 1)
+[node name="Nome" type="Label" parent="PortoPraia" unique_id=847274992]
+offset_left = -391.0
+offset_top = -564.0
+offset_right = -251.0
+offset_bottom = -534.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.21568628, 0.5019608, 0.67058825, 1)
 theme_override_constants/outline_size = 8
-theme_override_font_sizes/font_size = 22
+theme_override_fonts/font = SubResource("FontVariation_glbon")
+theme_override_font_sizes/font_size = 21
 text = "Desembarcar"
 horizontal_alignment = 1
-mouse_filter = 2
 
 [connection signal="body_entered" from="PortoPraia" to="PortoPraia" method="_on_body_entered"]

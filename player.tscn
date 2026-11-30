@@ -7,6 +7,12 @@
 [ext_resource type="Texture2D" path="res://sprites/mel_reacoes.png" id="mel_reacoes"]
 
 [ext_resource type="Texture2D" path="res://sprites/mel_acoes.png" id="mel_acoes"]
+[ext_resource type="Texture2D" path="res://sprites/mel_parado_64.png" id="mel_parado"]
+[ext_resource type="Texture2D" path="res://sprites/mel_correr_lado_64.png" id="mel_correr_lado"]
+[ext_resource type="Texture2D" path="res://sprites/mel_correr_baixo_64.png" id="mel_correr_baixo"]
+[ext_resource type="Texture2D" path="res://sprites/mel_correr_cima_64.png" id="mel_correr_cima"]
+[ext_resource type="Texture2D" path="res://sprites/mel_cavar_64.png" id="mel_cavar"]
+[ext_resource type="Texture2D" path="res://sprites/mel_dano_64.png" id="mel_dano"]
 [ext_resource type="Script" path="res://scripts/hud_mel.gd" id="hud_mel"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_1dwlj"]
@@ -209,10 +215,150 @@ region = Rect2(160, 400, 80, 80)
 atlas = ExtResource("mel_acoes")
 region = Rect2(240, 400, 80, 80)
 
+[sub_resource type="AtlasTexture" id="MelParado_0"]
+atlas = ExtResource("mel_parado")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="MelParado_1"]
+atlas = ExtResource("mel_parado")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="MelParado_2"]
+atlas = ExtResource("mel_parado")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="MelParado_3"]
+atlas = ExtResource("mel_parado")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="MelParado_4"]
+atlas = ExtResource("mel_parado")
+region = Rect2(256, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="MelParado_5"]
+atlas = ExtResource("mel_parado")
+region = Rect2(320, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="MelCorrerLado_0"]
+atlas = ExtResource("mel_correr_lado")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="MelCorrerLado_1"]
+atlas = ExtResource("mel_correr_lado")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="MelCorrerLado_2"]
+atlas = ExtResource("mel_correr_lado")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="MelCorrerLado_3"]
+atlas = ExtResource("mel_correr_lado")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="MelCorrerLado_4"]
+atlas = ExtResource("mel_correr_lado")
+region = Rect2(256, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="MelCorrerLado_5"]
+atlas = ExtResource("mel_correr_lado")
+region = Rect2(320, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="MelCorrerBaixo_0"]
+atlas = ExtResource("mel_correr_baixo")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="MelCorrerBaixo_1"]
+atlas = ExtResource("mel_correr_baixo")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="MelCorrerBaixo_2"]
+atlas = ExtResource("mel_correr_baixo")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="MelCorrerBaixo_3"]
+atlas = ExtResource("mel_correr_baixo")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="MelCorrerBaixo_4"]
+atlas = ExtResource("mel_correr_baixo")
+region = Rect2(256, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="MelCorrerBaixo_5"]
+atlas = ExtResource("mel_correr_baixo")
+region = Rect2(320, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="MelCorrerCima_0"]
+atlas = ExtResource("mel_correr_cima")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="MelCorrerCima_1"]
+atlas = ExtResource("mel_correr_cima")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="MelCorrerCima_2"]
+atlas = ExtResource("mel_correr_cima")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="MelCorrerCima_3"]
+atlas = ExtResource("mel_correr_cima")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="MelCorrerCima_4"]
+atlas = ExtResource("mel_correr_cima")
+region = Rect2(256, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="MelCorrerCima_5"]
+atlas = ExtResource("mel_correr_cima")
+region = Rect2(320, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="MelCavar_0"]
+atlas = ExtResource("mel_cavar")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="MelCavar_1"]
+atlas = ExtResource("mel_cavar")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="MelCavar_2"]
+atlas = ExtResource("mel_cavar")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="MelCavar_3"]
+atlas = ExtResource("mel_cavar")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="MelCavar_4"]
+atlas = ExtResource("mel_cavar")
+region = Rect2(256, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="MelCavar_5"]
+atlas = ExtResource("mel_cavar")
+region = Rect2(320, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="MelDano_0"]
+atlas = ExtResource("mel_dano")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="MelDano_1"]
+atlas = ExtResource("mel_dano")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="MelDano_2"]
+atlas = ExtResource("mel_dano")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="MelDano_3"]
+atlas = ExtResource("mel_dano")
+region = Rect2(192, 0, 64, 64)
+
 [sub_resource type="SpriteFrames" id="SpriteFrames_riqys"]
-animations = [{"frames": [{"duration": 1.0, "texture": SubResource("MelAcoes_0_0")}, {"duration": 1.0, "texture": SubResource("MelAcoes_0_1")}, {"duration": 1.0, "texture": SubResource("MelAcoes_0_2")}, {"duration": 1.0, "texture": SubResource("MelAcoes_0_3")}, {"duration": 1.0, "texture": SubResource("MelAcoes_0_4")}, {"duration": 1.0, "texture": SubResource("MelAcoes_0_5")}], "loop": false, "name": &"cavar_baixo", "speed": 9.0},
-{"frames": [{"duration": 1.0, "texture": SubResource("MelAcoes_1_0")}, {"duration": 1.0, "texture": SubResource("MelAcoes_1_1")}, {"duration": 1.0, "texture": SubResource("MelAcoes_1_2")}, {"duration": 1.0, "texture": SubResource("MelAcoes_1_3")}, {"duration": 1.0, "texture": SubResource("MelAcoes_1_4")}, {"duration": 1.0, "texture": SubResource("MelAcoes_1_5")}], "loop": false, "name": &"cavar_cima", "speed": 9.0},
-{"frames": [{"duration": 1.0, "texture": SubResource("MelAcoes_2_0")}, {"duration": 1.0, "texture": SubResource("MelAcoes_2_1")}, {"duration": 1.0, "texture": SubResource("MelAcoes_2_2")}, {"duration": 1.0, "texture": SubResource("MelAcoes_2_3")}, {"duration": 1.0, "texture": SubResource("MelAcoes_2_4")}, {"duration": 1.0, "texture": SubResource("MelAcoes_2_5")}], "loop": false, "name": &"cavar_lado", "speed": 9.0},
+animations = [{"frames": [{"duration": 1.0, "texture": SubResource("MelParado_0")}, {"duration": 1.0, "texture": SubResource("MelParado_1")}, {"duration": 1.0, "texture": SubResource("MelParado_2")}, {"duration": 1.0, "texture": SubResource("MelParado_3")}, {"duration": 1.0, "texture": SubResource("MelParado_4")}, {"duration": 1.0, "texture": SubResource("MelParado_5")}], "loop": true, "name": &"parado", "speed": 6.0},
+{"frames": [{"duration": 1.0, "texture": SubResource("MelCorrerLado_0")}, {"duration": 1.0, "texture": SubResource("MelCorrerLado_1")}, {"duration": 1.0, "texture": SubResource("MelCorrerLado_2")}, {"duration": 1.0, "texture": SubResource("MelCorrerLado_3")}, {"duration": 1.0, "texture": SubResource("MelCorrerLado_4")}, {"duration": 1.0, "texture": SubResource("MelCorrerLado_5")}], "loop": true, "name": &"correr_lado", "speed": 12.0},
+{"frames": [{"duration": 1.0, "texture": SubResource("MelCorrerBaixo_0")}, {"duration": 1.0, "texture": SubResource("MelCorrerBaixo_1")}, {"duration": 1.0, "texture": SubResource("MelCorrerBaixo_2")}, {"duration": 1.0, "texture": SubResource("MelCorrerBaixo_3")}, {"duration": 1.0, "texture": SubResource("MelCorrerBaixo_4")}, {"duration": 1.0, "texture": SubResource("MelCorrerBaixo_5")}], "loop": true, "name": &"correr_baixo", "speed": 12.0},
+{"frames": [{"duration": 1.0, "texture": SubResource("MelCorrerCima_0")}, {"duration": 1.0, "texture": SubResource("MelCorrerCima_1")}, {"duration": 1.0, "texture": SubResource("MelCorrerCima_2")}, {"duration": 1.0, "texture": SubResource("MelCorrerCima_3")}, {"duration": 1.0, "texture": SubResource("MelCorrerCima_4")}, {"duration": 1.0, "texture": SubResource("MelCorrerCima_5")}], "loop": true, "name": &"correr_cima", "speed": 12.0},
+{"frames": [{"duration": 1.0, "texture": SubResource("MelCavar_0")}, {"duration": 1.0, "texture": SubResource("MelCavar_1")}, {"duration": 1.0, "texture": SubResource("MelCavar_2")}, {"duration": 1.0, "texture": SubResource("MelCavar_3")}, {"duration": 1.0, "texture": SubResource("MelCavar_4")}, {"duration": 1.0, "texture": SubResource("MelCavar_5")}], "loop": false, "name": &"cavar_baixo", "speed": 10.0},
+{"frames": [{"duration": 1.0, "texture": SubResource("MelCavar_0")}, {"duration": 1.0, "texture": SubResource("MelCavar_1")}, {"duration": 1.0, "texture": SubResource("MelCavar_2")}, {"duration": 1.0, "texture": SubResource("MelCavar_3")}, {"duration": 1.0, "texture": SubResource("MelCavar_4")}, {"duration": 1.0, "texture": SubResource("MelCavar_5")}], "loop": false, "name": &"cavar_cima", "speed": 10.0},
+{"frames": [{"duration": 1.0, "texture": SubResource("MelCavar_0")}, {"duration": 1.0, "texture": SubResource("MelCavar_1")}, {"duration": 1.0, "texture": SubResource("MelCavar_2")}, {"duration": 1.0, "texture": SubResource("MelCavar_3")}, {"duration": 1.0, "texture": SubResource("MelCavar_4")}, {"duration": 1.0, "texture": SubResource("MelCavar_5")}], "loop": false, "name": &"cavar_lado", "speed": 10.0},
 {"frames": [{"duration": 1.0, "texture": SubResource("MelAcoes_3_0")}, {"duration": 1.0, "texture": SubResource("MelAcoes_3_1")}, {"duration": 1.0, "texture": SubResource("MelAcoes_3_2")}, {"duration": 1.0, "texture": SubResource("MelAcoes_3_3")}], "loop": false, "name": &"mordida_baixo", "speed": 13.0},
 {"frames": [{"duration": 1.0, "texture": SubResource("MelAcoes_4_0")}, {"duration": 1.0, "texture": SubResource("MelAcoes_4_1")}, {"duration": 1.0, "texture": SubResource("MelAcoes_4_2")}, {"duration": 1.0, "texture": SubResource("MelAcoes_4_3")}], "loop": false, "name": &"mordida_cima", "speed": 13.0},
 {"frames": [{"duration": 1.0, "texture": SubResource("MelAcoes_5_0")}, {"duration": 1.0, "texture": SubResource("MelAcoes_5_1")}, {"duration": 1.0, "texture": SubResource("MelAcoes_5_2")}, {"duration": 1.0, "texture": SubResource("MelAcoes_5_3")}], "loop": false, "name": &"mordida_lado", "speed": 13.0}, {
@@ -286,14 +432,14 @@ animations = [{"frames": [{"duration": 1.0, "texture": SubResource("MelAcoes_0_0
 "name": &"triste",
 "speed": 6.0
 }, {
-"frames": [{"duration": 1.0, "texture": SubResource("MelPose_3")}, {"duration": 1.0, "texture": SubResource("MelPose_4")}],
+"frames": [{"duration": 1.0, "texture": SubResource("MelDano_0")}, {"duration": 1.0, "texture": SubResource("MelDano_1")}, {"duration": 1.0, "texture": SubResource("MelDano_2")}, {"duration": 1.0, "texture": SubResource("MelDano_3")}],
 "loop": false,
 "name": &"dano",
-"speed": 9.0
+"speed": 10.0
 }]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_bhunq"]
-radius = 39.051247
+radius = 16.0
 
 [node name="player" type="CharacterBody2D" unique_id=1758301541 groups=["player"]]
 texture_filter = 1
@@ -305,7 +451,7 @@ script = ExtResource("1_onrkg")
 position = Vector2(-3.5000296, -18.500002)
 scale = Vector2(1.60937465, 1.5781255)
 sprite_frames = SubResource("SpriteFrames_riqys")
-animation = &"baixo"
+animation = &"parado"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1457862288]
 position = Vector2(0, 1)
@@ -314,5 +460,4 @@ shape = SubResource("CircleShape2D_bhunq")
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1843627732]
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=637699648]
-
 script = ExtResource("hud_mel")

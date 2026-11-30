@@ -1,6 +1,7 @@
 extends CharacterBody2D
 
 const BANANA_SCENE: PackedScene = preload("res://banana.tscn")
+const CENA_CURA: PackedScene = preload("res://cura.tscn")
 const TEMPO_PREPARACAO := 0.32
 
 @export var banana_speed: float = 280.0
@@ -12,6 +13,7 @@ var morto := false
 var levando_dano := false
 var alvo: Node2D
 var direcao_arremesso := Vector2.RIGHT
+var flash_dano := 0.0
 
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var ponto: Marker2D = $PontoArremesso
@@ -29,9 +31,21 @@ func _ready() -> void:
 	sprite.play(&"andar")
 
 func _physics_process(delta: float) -> void:
+	if flash_dano > 0.0:
+		flash_dano = maxf(0.0, flash_dano - delta)
+		if flash_dano <= 0.0:
+			sprite.modulate = Color.WHITE
 	if levando_dano and not morto:
 		move_and_slide()
 		velocity = velocity.move_toward(Vector2.ZERO, 1100.0 * delta)
+
+func _draw() -> void:
+	if not morto and vida_atual < vida_maxima and vida_atual > 0:
+		var largura := 30.0
+		var topo := sprite.position.y - 32.0
+		draw_rect(Rect2(-largura * 0.5 - 1.0, topo - 1.0, largura + 2.0, 6.0), Color("#1b1410d8"))
+		var pct := float(vida_atual) / float(maxi(vida_maxima, 1))
+		draw_rect(Rect2(-largura * 0.5, topo, largura * pct, 4.0), Color("#e85d52"))
 
 func _detectar(corpo: Node2D) -> void:
 	if not morto and corpo.is_in_group("player"):
@@ -86,6 +100,9 @@ func levar_dano(quantidade: int) -> void:
 	vida_atual = maxi(0, vida_atual - quantidade)
 	cooldown.stop()
 	arremesso.stop()
+	sprite.modulate = Color(2.2, 1.8, 1.8, 1.0)
+	flash_dano = 0.10
+	queue_redraw()
 	if vida_atual == 0:
 		morrer()
 		return
@@ -105,10 +122,25 @@ func levar_dano(quantidade: int) -> void:
 
 func morrer() -> void:
 	morto = true
+	Viagem.inimigos_derrotados += 1
+	Viagem.adicionar_pontos(150)
+	Som.tocar("derrota_inimigo", -4.0, 0.08)
+	queue_redraw()
 	$CollisionShape2D.set_deferred("disabled", true)
 	deteccao.set_deferred("monitoring", false)
 	sprite.play(&"derrota")
 	await sprite.animation_finished
+	var mel := get_tree().get_first_node_in_group("player")
+	if is_instance_valid(mel) and "vida_atual" in mel and mel.vida_atual < mel.vida_maxima and randf() <= 0.45:
+		var cena := get_tree().current_scene
+		if cena:
+			var coracao := CENA_CURA.instantiate() as Area2D
+			coracao.persistente = false
+			var pai: Node2D = cena.get_node_or_null("Curas") as Node2D
+			if not pai:
+				pai = cena as Node2D
+			coracao.position = pai.to_local(global_position)
+			pai.add_child(coracao)
 	var tween := create_tween()
 	tween.tween_property(sprite, "modulate:a", 0.0, 0.24)
 	tween.tween_callback(queue_free)
